@@ -13,7 +13,7 @@ from uuid import uuid4
 import requests
 from fastapi import UploadFile
 
-from app.config import ROOT_DIR
+from app.config import ROOT_DIR, get_settings
 from app.llm.client import LLMClient
 
 logger = logging.getLogger(__name__)
@@ -29,7 +29,10 @@ TEXT_EXTENSIONS = {
     '.csv', '.log',
 }
 
-HF_API_URL = "https://api-inference.huggingface.co/pipeline/feature-extraction/{model}"
+HF_API_URL = (
+    "https://router.huggingface.co/hf-inference/models/{model}"
+    "/pipeline/feature-extraction"
+)
 DEFAULT_EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 
@@ -43,7 +46,7 @@ class RAGService:
         self._splitter = self._build_splitter()
         self._llm = LLMClient()
         self._collection = None
-        self._hf_token = os.getenv('HF_TOKEN', '')
+        self._hf_token = get_settings().hf_token
         self._graph = None
 
     @property
@@ -116,26 +119,35 @@ class RAGService:
         all_embeddings: list[list[float]] = []
         for i in range(0, len(texts), batch_size):
             batch = texts[i : i + batch_size]
-            response = requests.post(
-                url,
-                headers=headers,
-                json={"inputs": batch, "options": {"wait_for_model": True}},
-                timeout=60,
-            )
+            try:
+                response = requests.post(
+                    url,
+                    headers=headers,
+                    json={"inputs": batch},
+                    timeout=60,
+                )
+            except requests.RequestException as exc:
+                raise RuntimeError("Could not reach the embedding service. Try again later.") from exc
             if response.status_code != 200:
                 raise RuntimeError(
-                    f'HuggingFace embedding API error ({response.status_code}): {response.text[:300]}'
+                    f'Hugging Face embedding request failed (HTTP {response.status_code}).'
                 )
-            result = response.json()
-            if isinstance(result, list) and len(result) > 0:
-                if isinstance(result[0], list) and isinstance(result[0][0], float):
-                    all_embeddings.extend(result)
-                elif isinstance(result[0], list) and isinstance(result[0][0], list):
-                    all_embeddings.extend([r[0] for r in result])
-                else:
-                    all_embeddings.extend(result)
-            else:
-                raise RuntimeError(f'Unexpected HuggingFace API response format: {str(result)[:300]}')
+            try:
+                result = response.json()
+            except ValueError as exc:
+                raise RuntimeError("Invalid embedding service response.") from exc
+            if isinstance(result, list) and result and isinstance(result[0], (int, float)):
+                result = [result]
+            if not isinstance(result, list) or len(result) != len(batch):
+                raise RuntimeError("Expected one embedding per text.")
+            for vector in result:
+                if isinstance(vector, list) and vector and isinstance(vector[0], list):
+                    # Some inference providers return token-level vectors.
+                    vector = [sum(col) / len(vector) for col in zip(*vector)]
+                if (not isinstance(vector, list) or len(vector) != 384
+                        or not all(isinstance(v, (int, float)) for v in vector)):
+                    raise RuntimeError("Unexpected MiniLM embedding shape.")
+                all_embeddings.append(vector)
         return all_embeddings
 
     async def ingest_files(self, files: list[UploadFile]) -> dict[str, Any]:

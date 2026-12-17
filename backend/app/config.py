@@ -7,6 +7,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 ENV_FILE = ROOT_DIR / ".env"
+DEFAULT_LLM_MODEL = "openai/gpt-oss-20b"
 
 
 class Settings(BaseSettings):
@@ -21,9 +22,9 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
     cors_allow_all: bool = False
     port: int = 8000
-    llm_model: str = "llama-3.3-70b-versatile"
+    llm_model: str = DEFAULT_LLM_MODEL
     hf_token: str = ""
-    api_version: str = "2.1.0"
+    api_version: str = "2.1.1"
 
     @property
     def cors_origin_list(self) -> list[str]:
