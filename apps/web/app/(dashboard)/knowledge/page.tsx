@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { FormattedText } from "@/components/ui/FormattedText";
 import { Skeleton } from "@/components/ui/Skeleton";
 import {
   api,
@@ -68,9 +69,7 @@ function ResultPanel({ result }: { result: KnowledgeQueryResult | null }) {
           <h2 className="text-lg font-semibold text-foreground">Grounded Answer</h2>
           <Badge>{result.retrieval_count} chunks</Badge>
         </div>
-        <p className="whitespace-pre-wrap text-sm leading-7 text-foreground/90">
-          {result.answer}
-        </p>
+        <FormattedText text={result.answer} />
       </Card>
 
       <Card className="border-border/60 bg-surface/40 p-5">

@@ -48,6 +48,7 @@ class RAGService:
         self._collection = None
         self._hf_token = get_settings().hf_token
         self._graph = None
+        self._local_embedder = None
 
     @property
     def embedding_model_name(self) -> str:
@@ -105,13 +106,24 @@ class RAGService:
         )
         return self._collection
 
+    def _embed_local(self, texts: list[str]) -> list[list[float]]:
+        """Fallback to ChromaDB's built-in MiniLM-L6-v2 ONNX embedder."""
+        try:
+            if self._local_embedder is None:
+                from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
+
+                self._local_embedder = DefaultEmbeddingFunction()
+            vectors = self._local_embedder(texts)
+            return [[float(v) for v in vec] for vec in vectors]
+        except Exception as exc:
+            logger.warning("Local MiniLM embedding failed (%s)", type(exc).__name__)
+            raise RuntimeError("Could not generate document embeddings.") from exc
+
     def _embed(self, texts: list[str]) -> list[list[float]]:
-        """Generate embeddings using the HuggingFace Inference API (free)."""
+        """Generate embeddings via HuggingFace Router, falling back to local MiniLM."""
         if not self._hf_token:
-            raise RuntimeError(
-                'HF_TOKEN is not set. Get a free token at https://huggingface.co/settings/tokens '
-                'and add it to your .env or environment variables.'
-            )
+            logger.info("HF_TOKEN not configured; using local MiniLM embeddings.")
+            return self._embed_local(texts)
         url = HF_API_URL.format(model=self._embedding_model_name)
         headers = {"Authorization": f"Bearer {self._hf_token}"}
 
@@ -128,6 +140,12 @@ class RAGService:
                 )
             except requests.RequestException as exc:
                 raise RuntimeError("Could not reach the embedding service. Try again later.") from exc
+            if response.status_code in (401, 403):
+                logger.warning(
+                    "Hugging Face embedding request rejected (HTTP %s); falling back to local MiniLM.",
+                    response.status_code,
+                )
+                return self._embed_local(texts)
             if response.status_code != 200:
                 raise RuntimeError(
                     f'Hugging Face embedding request failed (HTTP {response.status_code}).'

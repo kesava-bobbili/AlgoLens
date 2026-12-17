@@ -11,7 +11,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Next.js-15-black?style=flat-square&logo=next.js" alt="Next.js" />
   <img src="https://img.shields.io/badge/FastAPI-0.110-009688?style=flat-square&logo=fastapi" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/Groq-LLaMA_3.3-f55036?style=flat-square" alt="Groq" />
+  <img src="https://img.shields.io/badge/Groq-gpt--oss--20b_%2F_LLaMA_3.1-f55036?style=flat-square" alt="Groq" />
   <img src="https://img.shields.io/badge/RAG-LangChain_+_LangGraph_+_ChromaDB-22c55e?style=flat-square" alt="RAG" />
   <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript" alt="TypeScript" />
 </p>
@@ -27,6 +27,14 @@
 🌐 **Live demo:** [algo-lens-gilt.vercel.app](https://algo-lens-gilt.vercel.app)
 
 > Or run locally — see [Setup](#setup) below.
+
+### Try it in 30 seconds
+
+1. **Analyze** — Click any example chip (like **Binary Search**) and press **Run Analysis** to see the algorithm pattern, time/space complexity, pseudocode, and edge cases.
+2. **Visualizer** — Open **Visualizer** and click **Run & Trace** to step line by line through Python code (`fib(5)`) and watch variables and the call stack change.
+3. **Interview** — Pick a problem and answer the AI interviewer's questions for scored feedback and follow-ups.
+4. **GitHub** — Paste any public GitHub URL (pre-filled with `AlgoLens`) to generate an architecture and code-quality review.
+5. **Knowledge** — Upload a `.txt`, `.md`, or `.pdf` study file, click **Index knowledge**, and ask questions grounded in your notes.
 
 ---
 
@@ -119,7 +127,7 @@ AlgoLens/
 | Editor | Monaco Editor |
 | Charts | Recharts |
 | Backend | FastAPI, Pydantic, httpx |
-| AI | Groq (LLaMA 3.3 70B), LangChain text splitters, HuggingFace embeddings API |
+| AI | Groq (`openai/gpt-oss-20b` with `llama-3.1-8b-instant` fallback), LangChain text splitters, MiniLM embeddings (HuggingFace Router / local ONNX fallback) |
 | Orchestration | LangGraph stateful RAG workflow with relevance grading |
 | Vector Search | ChromaDB (in-memory for deployment, persistent locally) |
 
@@ -184,7 +192,7 @@ App: http://localhost:3000
 | Variable | Where | Required | Description |
 |----------|-------|----------|-------------|
 | `GROQ_API_KEY` | Backend `.env` | Yes | Groq API key |
-| `HF_TOKEN` | Backend `.env` | Yes | Free [HuggingFace token](https://huggingface.co/settings/tokens) for embeddings |
+| `HF_TOKEN` | Backend `.env` | Optional | [HuggingFace token](https://huggingface.co/settings/tokens) with Inference Providers permission (falls back to local MiniLM ONNX embeddings if unset or unauthorized) |
 | `GITHUB_TOKEN` | Backend `.env` | No | GitHub API rate limits |
 | `CORS_ALLOW_ALL` | Backend `.env` | No | `true` for local dev |
 | `CHROMA_PERSISTENT` | Backend `.env` | No | `true` for local persistent vector DB (default: in-memory) |
@@ -212,12 +220,6 @@ Frontend → [Vercel](https://vercel.com) · Backend → [Render](https://render
 - [ ] User accounts & analysis history
 - [ ] CI/CD with GitHub Actions
 - [ ] Light mode theme
-
----
-
-## Resume bullet
-
-Built a RAG-based learning assistant in AlgoLens using FastAPI, LangChain, LangGraph, ChromaDB, HuggingFace embeddings API, and Groq LLM APIs — implementing document ingestion, semantic retrieval, relevance grading, grounded answer generation with source citations, fallback handling, and similar-problem search.
 
 ---
 

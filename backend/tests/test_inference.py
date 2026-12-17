@@ -61,3 +61,18 @@ class InferenceTests(unittest.TestCase):
         post.side_effect = requests.ConnectionError("private provider detail")
         with self.assertRaisesRegex(RuntimeError, "Could not reach"):
             service._embed(["one"])
+
+    @patch("app.services.rag_service.requests.post")
+    def test_403_and_missing_token_fall_back_to_local_embedder(self, post):
+        service = RAGService()
+        vec = [0.5] * 384
+        service._local_embedder = Mock(return_value=[vec])
+
+        service._hf_token = ""
+        self.assertEqual(service._embed(["alpha"]), [vec])
+        post.assert_not_called()
+
+        service._hf_token = "scoped-token"
+        post.return_value.status_code = 403
+        self.assertEqual(service._embed(["beta"]), [vec])
+        post.assert_called_once()

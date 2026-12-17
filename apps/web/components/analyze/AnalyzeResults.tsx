@@ -3,6 +3,7 @@
 import { CodeBlock } from "@/components/ui/CodeBlock";
 import { ComplexityBadge } from "@/components/ui/ComplexityBadge";
 import { ConfidenceMeter } from "@/components/ui/ConfidenceMeter";
+import { FormattedText, stripCodeFence } from "@/components/ui/FormattedText";
 import { ResultCard } from "@/components/ui/ResultCard";
 import type { AnalysisResult } from "@/lib/api";
 import { parseSections } from "@/lib/utils";
@@ -18,11 +19,7 @@ import {
 } from "lucide-react";
 
 function Prose({ children }: { children: string }) {
-  return (
-    <p className="whitespace-pre-wrap text-sm leading-relaxed text-foreground/85">
-      {children}
-    </p>
-  );
+  return <FormattedText text={children} />;
 }
 
 export function AnalyzeResults({ result }: { result: AnalysisResult }) {
@@ -40,9 +37,11 @@ export function AnalyzeResults({ result }: { result: AnalysisResult }) {
 
   const topScore = Math.max(...Object.values(result.all_matches), 1);
 
+  const pseudocodeBlock = pseudocode ? stripCodeFence(pseudocode) : null;
+
   return (
     <motion.div
-      initial={{ opacity: 0 }}
+      initial={false}
       animate={{ opacity: 1 }}
       className="space-y-5"
     >
@@ -121,15 +120,18 @@ export function AnalyzeResults({ result }: { result: AnalysisResult }) {
         </ResultCard>
       )}
 
-      {pseudocode && (
+      {pseudocodeBlock && (
         <ResultCard
           title="Pseudocode"
           icon={Sparkles}
-          copyText={pseudocode}
+          copyText={pseudocodeBlock.code}
           delay={0.2}
           className="lg:col-span-2"
         >
-          <CodeBlock code={pseudocode} language="pseudocode" />
+          <CodeBlock
+            code={pseudocodeBlock.code}
+            language={pseudocodeBlock.language || "pseudocode"}
+          />
         </ResultCard>
       )}
 

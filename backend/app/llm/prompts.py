@@ -38,8 +38,8 @@ Problem:
 
 Pattern hint: {pattern}
 
-Ask ONE challenging follow-up question about approach, optimization, or edge cases.
-Keep it under 3 sentences. Be realistic and professional.
+Ask ONE concise opening question about the candidate's approach, data structures, time/space complexity, or edge cases.
+Keep it under 3 sentences. Do NOT reveal the solution, algorithm steps, complexity answer, or code.
 """
 
 INTERVIEW_EVALUATE_PROMPT = """You are evaluating a candidate's interview answer.

@@ -3,6 +3,7 @@
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { FormattedText } from "@/components/ui/FormattedText";
 import { ExampleChips } from "@/components/analyze/ExampleChips";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { api } from "@/lib/api";
@@ -91,7 +92,7 @@ export default function InterviewPage() {
       />
 
       {!sessionId && !done && (
-        <Card className="mb-6">
+        <Card className="mb-6 p-5">
           <textarea
             value={problem}
             onChange={(e) => setProblem(e.target.value)}
@@ -125,7 +126,7 @@ export default function InterviewPage() {
       <AnimatePresence>
         {turns.length > 0 && (
           <motion.div
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             className="space-y-4"
           >
@@ -133,14 +134,15 @@ export default function InterviewPage() {
               <Card
                 key={i}
                 className={
-                  turn.role === "interviewer"
+                  "p-5 " +
+                  (turn.role === "interviewer"
                     ? "border-l-4 border-l-accent"
                     : turn.role === "feedback"
                       ? "border-l-4 border-l-emerald-500"
-                      : "border-l-4 border-l-sky-500"
+                      : "border-l-4 border-l-sky-500")
                 }
               >
-                <div className="mb-1 flex items-center justify-between">
+                <div className="mb-2 flex items-center justify-between">
                   <span className="text-xs font-semibold uppercase text-muted">
                     {turn.role === "interviewer"
                       ? "Interviewer"
@@ -154,14 +156,12 @@ export default function InterviewPage() {
                     </span>
                   )}
                 </div>
-                <p className="whitespace-pre-wrap text-sm leading-relaxed">
-                  {turn.content}
-                </p>
+                <FormattedText text={turn.content} />
               </Card>
             ))}
 
             {sessionId && !done && (
-              <Card>
+              <Card className="p-5">
                 <textarea
                   value={answer}
                   onChange={(e) => setAnswer(e.target.value)}
@@ -184,7 +184,7 @@ export default function InterviewPage() {
             )}
 
             {done && (
-              <Card className="text-center">
+              <Card className="p-6 text-center">
                 <p className="text-lg font-semibold text-foreground">
                   Interview complete
                 </p>

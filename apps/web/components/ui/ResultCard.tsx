@@ -22,9 +22,9 @@ export function ResultCard({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay }}
+      transition={{ duration: 0.25, delay }}
       className={cn(
         "group rounded-2xl border border-border/80 bg-surface/60 p-6 shadow-xl backdrop-blur-md transition-shadow hover:border-accent/25 hover:shadow-accent/5",
         className

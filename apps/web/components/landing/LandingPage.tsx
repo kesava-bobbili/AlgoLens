@@ -135,9 +135,9 @@ export function LandingPage() {
 
       <section className="relative z-10 mx-auto max-w-6xl px-6 pb-24 pt-20 text-center">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.35 }}
         >
           <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-xs font-medium text-accent">
             <Brain className="h-3.5 w-3.5" />
@@ -170,9 +170,9 @@ export function LandingPage() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.6 }}
+          transition={{ duration: 0.35 }}
           className="mx-auto mt-16 max-w-4xl animate-float overflow-hidden rounded-2xl border border-border/60 bg-surface/40 p-1 shadow-2xl shadow-accent/10 backdrop-blur-xl"
         >
           <div className="overflow-hidden rounded-xl border border-border/40 bg-[#0d0d14]">
@@ -201,14 +201,8 @@ export function LandingPage() {
             Everything you need for technical interview prep and code intelligence.
           </p>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((f, i) => (
-              <motion.div
-                key={f.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-              >
+            {features.map((f) => (
+              <div key={f.title}>
                 <Link
                   href={f.href}
                   className="group block h-full rounded-2xl border border-border/60 bg-surface/50 p-6 backdrop-blur transition hover:border-accent/40 hover:shadow-lg hover:shadow-accent/5"
@@ -220,7 +214,7 @@ export function LandingPage() {
                     Explore <ArrowRight className="h-3.5 w-3.5" />
                   </span>
                 </Link>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

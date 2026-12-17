@@ -3,6 +3,7 @@
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { CodeBlock } from "@/components/ui/CodeBlock";
+import { FormattedText } from "@/components/ui/FormattedText";
 import { ResultCard } from "@/components/ui/ResultCard";
 import type { GitHubAnalyzeResult } from "@/lib/api";
 import { normalizeGithubSections, parseSections } from "@/lib/utils";
@@ -81,11 +82,11 @@ export function GitHubAnalyzeResults({
 
   return (
     <motion.div
-      initial={{ opacity: 0 }}
+      initial={false}
       animate={{ opacity: 1 }}
       className="space-y-5"
     >
-      <Card className="border-border/60 bg-surface/40 backdrop-blur-xl">
+      <Card className="border-border/60 bg-surface/40 p-5 backdrop-blur-xl">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
@@ -130,8 +131,8 @@ export function GitHubAnalyzeResults({
         ) : (
           <div className="flex flex-wrap gap-2">
             {langs.slice(0, 14).map(([name, bytes]) => (
-              <Badge key={name} variant="default" className="font-mono text-xs">
-                {name}{" "}
+              <Badge key={name} variant="default" className="gap-1 font-mono text-xs">
+                <span>{name}</span>
                 <span className="text-muted">
                   (
                   {bytes >= 1000
@@ -157,9 +158,7 @@ export function GitHubAnalyzeResults({
           copyText={content}
           delay={i * 0.05}
         >
-          <pre className="whitespace-pre-wrap text-sm leading-relaxed text-foreground/90">
-            {content}
-          </pre>
+          <FormattedText text={content} />
         </ResultCard>
       ))}
 
@@ -170,17 +169,13 @@ export function GitHubAnalyzeResults({
           icon={Layers}
           copyText={sections[key]}
         >
-          <pre className="whitespace-pre-wrap text-sm leading-relaxed text-foreground/90">
-            {sections[key]}
-          </pre>
+          <FormattedText text={sections[key]} />
         </ResultCard>
       ))}
 
       {sections.RESPONSE && orderedSections.length === 0 && (
         <ResultCard title="Analysis" icon={Sparkles} copyText={sections.RESPONSE}>
-          <pre className="whitespace-pre-wrap text-sm leading-relaxed text-foreground/90">
-            {sections.RESPONSE}
-          </pre>
+          <FormattedText text={sections.RESPONSE} />
         </ResultCard>
       )}
     </motion.div>
