@@ -5,7 +5,9 @@ import hashlib
 import io
 import json
 import logging
+import math
 import os
+import re
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -34,6 +36,64 @@ HF_API_URL = (
     "/pipeline/feature-extraction"
 )
 DEFAULT_EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+EMBEDDING_DIM = 384
+LEXICAL_MODEL_LABEL = "lexical-hash-384 (local fallback)"
+LOCAL_MINILM_LABEL = "all-MiniLM-L6-v2 (local ONNX)"
+
+_STOPWORDS = frozenset({
+    "a", "an", "and", "are", "as", "at", "be", "by", "do", "does",
+    "for", "from", "how", "i", "in", "is", "it", "me", "my", "of",
+    "on", "or", "tell", "that", "the", "this", "to", "what", "when",
+    "where", "which", "who", "why", "with", "would", "can", "could",
+    "please", "give", "show", "about", "there", "was", "were",
+})
+
+
+def _tokenize(text: str) -> list[str]:
+    raw_tokens = re.findall(r"[a-z0-9]+", text.lower())
+    tokens: list[str] = []
+    for tok in raw_tokens:
+        if len(tok) > 1 and tok not in _STOPWORDS:
+            if len(tok) > 4 and tok.endswith("ing"):
+                stem = tok[:-3]
+            elif len(tok) > 3 and tok.endswith("es"):
+                stem = tok[:-2]
+            elif len(tok) > 3 and tok.endswith("s") and not tok.endswith("ss"):
+                stem = tok[:-1]
+            else:
+                stem = tok
+            tokens.append(stem)
+        elif tok.isdigit():
+            tokens.append(tok)
+    return tokens
+
+
+def _hash_feature(vec: list[float], feature: str, weight: float) -> None:
+    digest = hashlib.blake2b(feature.encode("utf-8"), digest_size=8).digest()
+    raw = int.from_bytes(digest, "big")
+    bucket = raw % EMBEDDING_DIM
+    sign = 1.0 if ((raw >> 16) & 1) == 0 else -1.0
+    vec[bucket] += sign * weight
+
+
+def _lexical_hash_embedding(text: str) -> list[float]:
+    """Deterministic 384-dim zero-dependency fallback embedding."""
+    vec = [0.0] * EMBEDDING_DIM
+    tokens = _tokenize(text)
+    for tok in tokens:
+        _hash_feature(vec, f"w:{tok}", 3.0)
+        if len(tok) >= 3:
+            for i in range(len(tok) - 2):
+                _hash_feature(vec, f"c3:{tok[i:i+3]}", 0.3)
+    for i in range(len(tokens) - 1):
+        _hash_feature(vec, f"bi:{tokens[i]}_{tokens[i+1]}", 0.8)
+    norm = math.sqrt(sum(v * v for v in vec))
+    if norm > 0.0:
+        inv = 1.0 / norm
+        return [v * inv for v in vec]
+    # Keep a non-zero unit vector so cosine distance stays well-defined.
+    vec[0] = 1.0
+    return vec
 
 
 class RAGService:
@@ -49,9 +109,14 @@ class RAGService:
         self._hf_token = get_settings().hf_token
         self._graph = None
         self._local_embedder = None
+        self._embed_mode: str | None = None
 
     @property
     def embedding_model_name(self) -> str:
+        if self._embed_mode == "lexical-hash":
+            return LEXICAL_MODEL_LABEL
+        if self._embed_mode == "local-minilm":
+            return LOCAL_MINILM_LABEL
         return self._embedding_model_name
 
     def _build_splitter(self):
@@ -106,6 +171,43 @@ class RAGService:
         )
         return self._collection
 
+    def _embed_lexical(self, texts: list[str]) -> list[list[float]]:
+        """Zero-dependency fallback so ingestion/search never 500 on low-RAM hosts."""
+        return [_lexical_hash_embedding(text) for text in texts]
+
+    def _ensure_embed_mode(self, mode: str) -> None:
+        """Re-index stored documents if fallback changes the active vector space."""
+        if self._embed_mode is None or self._embed_mode == mode:
+            self._embed_mode = mode
+            return
+        old_mode = self._embed_mode
+        self._embed_mode = mode
+        if self._collection is None or self._collection.count() == 0:
+            return
+        logger.warning(
+            "Embedding backend switched (%s -> %s); re-indexing stored chunks.",
+            old_mode,
+            mode,
+        )
+        snapshot = self._collection.get(include=["documents", "metadatas"])
+        ids = snapshot.get("ids") or []
+        docs = snapshot.get("documents") or []
+        metas = snapshot.get("metadatas") or []
+        if not ids:
+            return
+        if mode == "lexical-hash":
+            vectors = self._embed_lexical(docs)
+        elif mode == "local-minilm":
+            vectors = self._embed_local(docs)
+        else:
+            return
+        self._collection.update(
+            ids=ids,
+            documents=docs,
+            metadatas=metas,
+            embeddings=vectors,
+        )
+
     def _embed_local(self, texts: list[str]) -> list[list[float]]:
         """Fallback to ChromaDB's built-in MiniLM-L6-v2 ONNX embedder."""
         try:
@@ -114,14 +216,26 @@ class RAGService:
 
                 self._local_embedder = DefaultEmbeddingFunction()
             vectors = self._local_embedder(texts)
-            return [[float(v) for v in vec] for vec in vectors]
+            result = [[float(v) for v in vec] for vec in vectors]
+            if not result or len(result) != len(texts) or len(result[0]) != EMBEDDING_DIM:
+                raise RuntimeError("Unexpected local MiniLM embedding shape.")
+            self._ensure_embed_mode("local-minilm")
+            return result
         except Exception as exc:
-            logger.warning("Local MiniLM embedding failed (%s)", type(exc).__name__)
-            raise RuntimeError("Could not generate document embeddings.") from exc
+            logger.warning(
+                "Local MiniLM embedding failed (%s); falling back to lexical-hash-384.",
+                type(exc).__name__,
+            )
+            self._ensure_embed_mode("lexical-hash")
+            return self._embed_lexical(texts)
 
     def _embed(self, texts: list[str]) -> list[list[float]]:
-        """Generate embeddings via HuggingFace Router, falling back to local MiniLM."""
+        """Generate embeddings via HuggingFace Router, falling back to local MiniLM then lexical-hash."""
+        if self._embed_mode == "lexical-hash":
+            return self._embed_lexical(texts)
         if not self._hf_token:
+            if self._embed_mode == "local-minilm" and self._local_embedder is not None:
+                return self._embed_local(texts)
             logger.info("HF_TOKEN not configured; using local MiniLM embeddings.")
             return self._embed_local(texts)
         url = HF_API_URL.format(model=self._embedding_model_name)
@@ -140,7 +254,7 @@ class RAGService:
                 )
             except requests.RequestException as exc:
                 raise RuntimeError("Could not reach the embedding service. Try again later.") from exc
-            if response.status_code in (401, 403):
+            if response.status_code in (401, 402, 403, 404, 429) or response.status_code >= 500:
                 logger.warning(
                     "Hugging Face embedding request rejected (HTTP %s); falling back to local MiniLM.",
                     response.status_code,
@@ -162,10 +276,11 @@ class RAGService:
                 if isinstance(vector, list) and vector and isinstance(vector[0], list):
                     # Some inference providers return token-level vectors.
                     vector = [sum(col) / len(vector) for col in zip(*vector)]
-                if (not isinstance(vector, list) or len(vector) != 384
+                if (not isinstance(vector, list) or len(vector) != EMBEDDING_DIM
                         or not all(isinstance(v, (int, float)) for v in vector)):
                     raise RuntimeError("Unexpected MiniLM embedding shape.")
                 all_embeddings.append(vector)
+        self._ensure_embed_mode("hf-minilm")
         return all_embeddings
 
     async def ingest_files(self, files: list[UploadFile]) -> dict[str, Any]:
@@ -242,10 +357,29 @@ class RAGService:
         return self._graph
 
     def answer_question(self, question: str, top_k: int = 5) -> dict[str, Any]:
+        if self._get_collection().count() == 0:
+            return {
+                'answer': (
+                    'No documents are indexed yet. Upload a text-based file '
+                    '(TXT, MD, PDF, DOCX, PPTX, XLSX, CSV, JSON, or code) and '
+                    'click Index knowledge first.'
+                ),
+                'sources': [],
+                'retrieval_count': 0,
+            }
+
         graph = self._get_graph()
         if graph is not None:
             try:
-                result = graph.invoke({"question": question, "sources": [], "is_relevant": False, "answer": ""})
+                result = graph.invoke(
+                    {
+                        "question": question,
+                        "top_k": top_k,
+                        "sources": [],
+                        "is_relevant": False,
+                        "answer": "",
+                    }
+                )
                 sources = result.get("sources", [])
                 answer = result.get("answer", "")
                 if answer:
@@ -261,7 +395,7 @@ class RAGService:
         sources = self.retrieve(question, top_k=top_k)
         if not sources:
             return {
-                'answer': 'No indexed knowledge found yet. Upload notes, PDFs, editorials, or code files first.',
+                'answer': 'No matching knowledge chunks found for your question.',
                 'sources': [],
                 'retrieval_count': 0,
             }
@@ -278,7 +412,7 @@ class RAGService:
     def stats(self) -> dict[str, Any]:
         return {
             'chunks': self._get_collection().count(),
-            'embedding_model': self._embedding_model_name,
+            'embedding_model': self.embedding_model_name,
             'vector_store': 'ChromaDB',
         }
 
@@ -329,7 +463,8 @@ class RAGService:
             return self._decode_text(payload)
         except UnicodeDecodeError as exc:
             raise ValueError(
-                f'unsupported binary file type {extension or "without extension"}'
+                f'unsupported binary file type {extension or "without extension"} '
+                '(image files and scanned PDFs need OCR, which is not enabled)'
             ) from exc
 
     def _extract_pdf(self, payload: bytes) -> str:

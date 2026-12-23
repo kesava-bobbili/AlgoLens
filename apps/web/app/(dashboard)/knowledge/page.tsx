@@ -209,11 +209,12 @@ export default function KnowledgePage() {
               Choose notes, PDFs, docs, slides, sheets, code, or text files
             </span>
             <span className="mt-1 max-w-xl text-xs text-muted">
-              Files are chunked with LangChain, embedded via HuggingFace API, and stored in ChromaDB.
+              Supported: text-based PDF, DOCX, PPTX, XLSX, CSV, JSON, MD, TXT, and code files (images &amp; scanned PDFs need OCR).
             </span>
             <input
               type="file"
               multiple
+              accept=".txt,.md,.markdown,.pdf,.docx,.pptx,.xlsx,.xlsm,.csv,.json,.yaml,.yml,.xml,.log,.py,.js,.jsx,.ts,.tsx,.java,.cpp,.c,.h,.hpp,.cs,.go,.rs,.rb,.php,.swift,.kt,.sql,.html,.css,.scss"
               className="sr-only"
               onChange={(event) =>
                 setFiles(Array.from(event.target.files ?? []))

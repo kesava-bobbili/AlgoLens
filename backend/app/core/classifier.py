@@ -1,7 +1,13 @@
 from __future__ import annotations
 
+import re
+
 PATTERNS: dict[str, list[str]] = {
     "Dynamic Programming": [
+        "dynamic programming",
+        "dp",
+        "memoization",
+        "tabulation",
         "maximum",
         "minimum",
         "longest",
@@ -14,6 +20,7 @@ PATTERNS: dict[str, list[str]] = {
         "optimal",
     ],
     "Sliding Window": [
+        "sliding window",
         "subarray",
         "substring",
         "window",
@@ -23,6 +30,8 @@ PATTERNS: dict[str, list[str]] = {
         "minimum window",
     ],
     "Two Pointers": [
+        "two pointer",
+        "two pointers",
         "two sum",
         "pair",
         "sorted array",
@@ -36,6 +45,7 @@ PATTERNS: dict[str, list[str]] = {
         "find two",
     ],
     "Binary Search": [
+        "binary search",
         "sorted",
         "search",
         "find position",
@@ -67,6 +77,9 @@ PATTERNS: dict[str, list[str]] = {
         "valid expression",
     ],
     "Recursion / Backtracking": [
+        "recursion",
+        "recursive",
+        "backtracking",
         "permutation",
         "combination",
         "generate all",
@@ -121,12 +134,18 @@ COMPLEXITY_MAP: dict[str, dict[str, str]] = {
 }
 
 
+def _matches_keyword(problem: str, kw: str) -> bool:
+    if " " in kw:
+        return kw in problem
+    return bool(re.search(rf"\b{re.escape(kw)}\b", problem))
+
+
 def classify_problem(problem_text: str) -> dict:
     problem = problem_text.lower()
     scores: dict[str, int] = {}
 
     for pattern, keywords in PATTERNS.items():
-        score = sum(1 for kw in keywords if kw in problem)
+        score = sum(1 for kw in keywords if _matches_keyword(problem, kw))
         if score > 0:
             scores[pattern] = score
 

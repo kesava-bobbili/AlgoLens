@@ -76,3 +76,47 @@ class InferenceTests(unittest.TestCase):
         post.return_value.status_code = 403
         self.assertEqual(service._embed(["beta"]), [vec])
         post.assert_called_once()
+
+    def test_local_embedder_failure_falls_back_to_lexical_hash_and_retrieves_match(self):
+        import math
+        from app.core.classifier import classify_problem
+        from app.services.analyze_service import AnalyzeService
+        from app.schemas.analyze import ProblemRequest
+
+        service = RAGService()
+        service._hf_token = ""
+        service._local_embedder = Mock(side_effect=RuntimeError("onnxruntime missing"))
+        vecs = service._embed([
+            "Train Number: 12622 Tamil Nadu Express. Departure Time: 21:05. Journey Date: 28 December 2026.",
+            "Binary search runs in O(log n) time on sorted arrays.",
+            "when is the train",
+        ])
+        self.assertEqual(len(vecs), 3)
+        self.assertTrue(all(len(v) == 384 for v in vecs))
+        self.assertIn("lexical-hash-384", service.embedding_model_name)
+
+        def cosine(a, b):
+            na = math.sqrt(sum(x * x for x in a))
+            nb = math.sqrt(sum(x * x for x in b))
+            return sum(x * y for x, y in zip(a, b)) / (na * nb)
+
+        ticket_sim = cosine(vecs[0], vecs[2])
+        bs_sim = cosine(vecs[1], vecs[2])
+        self.assertGreater(ticket_sim, bs_sim)
+        self.assertGreater(ticket_sim, 0.10)
+
+        service._collection = Mock()
+        service._collection.count.return_value = 0
+        empty_query = service.answer_question("when is the train")
+        self.assertEqual(empty_query["retrieval_count"], 0)
+        self.assertIn("No documents are indexed yet", empty_query["answer"])
+
+        self.assertEqual(classify_problem("two pointer")["pattern"], "Two Pointers")
+        self.assertEqual(classify_problem("binary search")["pattern"], "Binary Search")
+        self.assertEqual(classify_problem("use dp here")["pattern"], "Dynamic Programming")
+        self.assertNotIn("Hashing", classify_problem("assume nothing")["all_matches"])
+
+        greeting = AnalyzeService().analyze(ProblemRequest(problem_text="hi"))
+        self.assertEqual(greeting.pattern, "Not a Coding Problem")
+        self.assertEqual(greeting.time_complexity, "N/A")
+        self.assertEqual(greeting.space_complexity, "N/A")

@@ -112,9 +112,23 @@ export default function InterviewPage() {
       )}
 
       {pattern && (
-        <Badge variant="pattern" className="mb-4">
-          Detected: {pattern}
-        </Badge>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <Badge variant="pattern">Detected: {pattern}</Badge>
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={() => {
+              setSessionId(null);
+              setDone(false);
+              setTurns([]);
+              setPattern(null);
+              setAnswer("");
+              setError(null);
+            }}
+          >
+            New Interview
+          </Button>
+        </div>
       )}
 
       {error && (

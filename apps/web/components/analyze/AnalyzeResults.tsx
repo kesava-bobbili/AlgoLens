@@ -34,6 +34,9 @@ export function AnalyzeResults({ result }: { result: AnalysisResult }) {
     sections["SIMILAR PROBLEMS"] ??
     sections["SIMILAR LEETCODE PROBLEMS"] ??
     "";
+  const hasStructuredContent = Boolean(
+    approach || pseudocode || insight || optimization || edgeCases || similar
+  );
 
   const topScore = Math.max(...Object.values(result.all_matches), 1);
 
@@ -97,6 +100,17 @@ export function AnalyzeResults({ result }: { result: AnalysisResult }) {
           </div>
         </ResultCard>
       </div>
+
+      {!hasStructuredContent && result.ai_explanation.trim() && (
+        <ResultCard
+          title="AI Explanation"
+          icon={Brain}
+          copyText={result.ai_explanation}
+          delay={0.15}
+        >
+          <Prose>{result.ai_explanation}</Prose>
+        </ResultCard>
+      )}
 
       {approach && (
         <ResultCard

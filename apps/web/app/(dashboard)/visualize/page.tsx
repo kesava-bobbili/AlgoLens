@@ -132,7 +132,7 @@ export default function VisualizePage() {
       />
 
       <div className="grid gap-6 xl:grid-cols-2">
-        <Card className="overflow-hidden border-border/60 bg-surface/40 p-0 backdrop-blur-xl">
+        <Card className="min-w-0 overflow-hidden border-border/60 bg-surface/40 p-0 backdrop-blur-xl">
           <div className="flex items-center justify-between border-b border-border/60 px-4 py-2">
             <span className="text-xs font-medium text-muted">Python · Monaco</span>
             <Button size="sm" onClick={runTrace} disabled={loading}>
@@ -163,12 +163,12 @@ export default function VisualizePage() {
           />
         </Card>
 
-        <Card className="border-border/60 bg-surface/40 backdrop-blur-xl">
+        <Card className="min-w-0 overflow-hidden border-border/60 bg-surface/40 backdrop-blur-xl">
           <h3 className="mb-3 text-sm font-semibold text-muted">
             Execution timeline
           </h3>
           {steps.length > 0 ? (
-            <div className="mb-4 flex gap-1 overflow-x-auto pb-2">
+            <div className="mb-4 flex max-w-full gap-1 overflow-x-auto pb-2">
               {steps.map((s, i) => (
                 <button
                   key={s.step}

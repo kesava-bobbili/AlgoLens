@@ -11,8 +11,9 @@ from app.llm.client import LLMClient
 logger = logging.getLogger(__name__)
 
 
-class RAGState(TypedDict):
+class RAGState(TypedDict, total=False):
     question: str
+    top_k: int
     sources: list[dict[str, Any]]
     is_relevant: bool
     answer: str
@@ -34,7 +35,7 @@ def _build_context_summary(sources: list[dict[str, Any]]) -> str:
     lines: list[str] = []
     for i, s in enumerate(sources, 1):
         score = s.get("score", 0)
-        text_preview = s.get("text", "")[:200]
+        text_preview = s.get("text", "")[:450]
         lines.append(f"Source {i} (score={score:.2f}): {text_preview}")
     return "\n".join(lines)
 
@@ -52,7 +53,8 @@ def build_rag_graph(
     """
 
     def retrieve_node(state: RAGState) -> dict:
-        sources = retrieve_fn(state["question"], top_k=top_k)
+        k = int(state.get("top_k") or top_k)
+        sources = retrieve_fn(state["question"], top_k=k)
         return {"sources": sources}
 
     def grade_node(state: RAGState) -> dict:
@@ -60,9 +62,9 @@ def build_rag_graph(
         if not sources:
             return {"is_relevant": False}
 
-        avg_score = sum(s.get("score", 0) for s in sources) / len(sources)
-        if avg_score < 0.25:
-            logger.info("Average score %.3f below threshold, marking irrelevant.", avg_score)
+        max_score = max(s.get("score", 0) for s in sources)
+        if max_score < 0.05:
+            logger.info("Best chunk score %.3f below threshold, marking irrelevant.", max_score)
             return {"is_relevant": False}
 
         context_summary = _build_context_summary(sources)
