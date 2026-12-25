@@ -1,0 +1,77 @@
+{
+  "experiment_name": "leetcode_pattern_classification_v2",
+  "dataset_id": "newfacade/LeetCodeDataset",
+  "dataset_revision": "215604aeed660029df7de2fea5a4d7b6ed476a08",
+  "dataset_license": "apache-2.0",
+  "train_url": "https://huggingface.co/datasets/newfacade/LeetCodeDataset/resolve/main/LeetCodeDataset-train.jsonl",
+  "test_url": "https://huggingface.co/datasets/newfacade/LeetCodeDataset/resolve/main/LeetCodeDataset-test.jsonl",
+  "random_seed": 42,
+  "val_fraction": 0.2,
+  "classes": [
+    "Dynamic Programming",
+    "Sliding Window",
+    "Binary Search",
+    "Graph / BFS / DFS",
+    "Greedy",
+    "Hashing"
+  ],
+  "tag_priority_map": [
+    ["Dynamic Programming", ["Dynamic Programming"]],
+    ["Sliding Window", ["Sliding Window"]],
+    ["Binary Search", ["Binary Search"]],
+    ["Graph / BFS / DFS", ["Breadth-First Search", "Depth-First Search", "Graph", "Topological Sort", "Union Find", "Shortest Path", "Tree", "Binary Tree"]],
+    ["Greedy", ["Greedy"]],
+    ["Hashing", ["Hash Table"]]
+  ],
+  "all_10_tag_priority_map": [
+    ["Dynamic Programming", ["Dynamic Programming"]],
+    ["Sliding Window", ["Sliding Window"]],
+    ["Binary Search", ["Binary Search"]],
+    ["Graph / BFS / DFS", ["Breadth-First Search", "Depth-First Search", "Graph", "Topological Sort", "Union Find", "Shortest Path", "Tree", "Binary Tree"]],
+    ["Greedy", ["Greedy"]],
+    ["Hashing", ["Hash Table"]],
+    ["Recursion / Backtracking", ["Backtracking", "Recursion"]],
+    ["Two Pointers", ["Two Pointers"]],
+    ["Stack / Queue", ["Stack", "Queue", "Monotonic Stack", "Monotonic Queue"]],
+    ["Linked List", ["Linked List", "Doubly-Linked List"]]
+  ],
+  "excluded_sparse_classes": {
+    "Recursion / Backtracking": "3 primary test (6 multi-label: Backtracking+Recursion; 3 Backtracking only)",
+    "Two Pointers": "4 primary test (8 multi-label)",
+    "Stack / Queue": "1 primary test (3 multi-label)",
+    "Linked List": "0 primary test (0 multi-label)"
+  },
+  "tfidf_logreg_grid": [
+    {"ngram_range": [1, 2], "max_features": 8000, "C": 0.5, "class_weight": "balanced"},
+    {"ngram_range": [1, 2], "max_features": 8000, "C": 1.0, "class_weight": "balanced"},
+    {"ngram_range": [1, 2], "max_features": 8000, "C": 2.0, "class_weight": "balanced"},
+    {"ngram_range": [1, 2], "max_features": 8000, "C": 4.0, "class_weight": "balanced"},
+    {"ngram_range": [1, 3], "max_features": 12000, "C": 2.0, "class_weight": "balanced"},
+    {"ngram_range": [1, 2], "max_features": 8000, "C": 1.0, "class_weight": null},
+    {"ngram_range": [1, 2], "max_features": 8000, "C": 2.0, "class_weight": null},
+    {"ngram_range": [1, 2], "max_features": 8000, "C": 4.0, "class_weight": null},
+    {"ngram_range": [1, 3], "max_features": 12000, "C": 4.0, "class_weight": null}
+  ],
+  "multilabel_tfidf_grid": [
+    {"ngram_range": [1, 2], "max_features": 10000, "C": 1.0, "class_weight": "balanced"},
+    {"ngram_range": [1, 2], "max_features": 10000, "C": 2.0, "class_weight": "balanced"},
+    {"ngram_range": [1, 2], "max_features": 10000, "C": 4.0, "class_weight": "balanced"},
+    {"ngram_range": [1, 2], "max_features": 10000, "C": 2.0, "class_weight": null},
+    {"ngram_range": [1, 2], "max_features": 10000, "C": 4.0, "class_weight": null}
+  ],
+  "transformer": {
+    "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "max_length": 256,
+    "batch_size": 16,
+    "epochs": 6,
+    "learning_rate": 3e-5,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "class_weight_schemes": ["unweighted", "sqrt_inverse", "inverse_freq"]
+  },
+  "bootstrap": {
+    "n_resamples": 2000,
+    "confidence": 0.95,
+    "seed": 42
+  }
+}

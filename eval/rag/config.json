@@ -1,0 +1,52 @@
+{
+  "dataset_name": "algolens_rag_eval_v2",
+  "version": "2.1.0",
+  "corpus_dir": "corpus",
+  "threshold_holdout_path": "threshold_holdout.json",
+  "top_k": 5,
+  "fetch_k_min": 20,
+  "chunk_size": 900,
+  "chunk_overlap": 160,
+  "warmup_queries": 2,
+  "bm25": {
+    "k1": 1.5,
+    "b": 0.75
+  },
+  "hybrid_rrf": {
+    "rrf_k": 60,
+    "candidate_k": 25,
+    "note": "Offline research candidate only — NOT wired into AlgoLens production backend."
+  },
+  "baseline_cosine_threshold": 0.05,
+  "mode_cosine_thresholds": {
+    "onnx-minilm-l6-v2": 0.25,
+    "lexical-hash-384": 0.05
+  },
+  "threshold_selection_rule": {
+    "primary_max_frr": 0.0,
+    "sensitivity_max_frr": 0.05,
+    "grid_min": 0.05,
+    "grid_max": 0.90,
+    "grid_step": 0.01,
+    "tie_break": "lowest_threshold_achieving_min_far",
+    "calibration_set": "eval_dataset.json (dev, in-sample)",
+    "evaluation_set": "threshold_holdout.json (frozen unseen holdout, out-of-sample)"
+  },
+  "threshold_sweep_cosine": [0.05, 0.12, 0.14, 0.15, 0.25, 0.32, 0.35, 0.50],
+  "retrievers": [
+    "onnx-minilm-l6-v2",
+    "lexical-hash-384",
+    "bm25-lexical",
+    "hybrid-rrf"
+  ],
+  "categories": {
+    "direct_lookup": "Exact terminology / factual lookup anchored in a single primary document.",
+    "paraphrase": "Semantic phrasing that avoids copying exact corpus keywords.",
+    "multi_doc": "Synthesis queries genuinely requiring >= 2 distinct documents; Recall@1 is mathematically bounded by 1/len(relevant_docs), so AllFound@5 is also reported.",
+    "difficult_terminology": "Code identifiers, bitwise/math formulas, algorithm jargon, and Python templates.",
+    "ambiguous": "Intentionally underspecified queries with >= 2 plausible relevant documents; evaluated with any-relevant Hit@1/Hit@5/MRR@5 alongside Recall@k.",
+    "architecture": "AlgoLens platform internals grounded in 10_algolens_rag_architecture.md.",
+    "unanswerable": "Out-of-corpus queries (off-domain + in-domain near-misses). Strictly EXCLUDED from Recall@k / MRR@k / Hit@k denominators and evaluated separately via FRR/FAR, threshold rejection rate, and AUROC."
+  },
+  "notes": "Evaluates AlgoLens's exact RAGService text extraction and RecursiveCharacterTextSplitter(900, 160) over 22 multi-format docs (.md, .py, .csv, .txt, .json, .pdf). expected_answer_criteria and relevant_docs are strictly withheld from retrieval inputs. Cosine short-circuit thresholds are selected strictly on dev (eval_dataset.json) and evaluated on the disjoint frozen holdout (threshold_holdout.json)."
+}

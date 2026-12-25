@@ -1,0 +1,3086 @@
+{
+  "experiment_name": "leetcode_pattern_classification_v2",
+  "config": {
+    "experiment_name": "leetcode_pattern_classification_v2",
+    "dataset_id": "newfacade/LeetCodeDataset",
+    "dataset_revision": "215604aeed660029df7de2fea5a4d7b6ed476a08",
+    "dataset_license": "apache-2.0",
+    "train_url": "https://huggingface.co/datasets/newfacade/LeetCodeDataset/resolve/main/LeetCodeDataset-train.jsonl",
+    "test_url": "https://huggingface.co/datasets/newfacade/LeetCodeDataset/resolve/main/LeetCodeDataset-test.jsonl",
+    "random_seed": 42,
+    "val_fraction": 0.2,
+    "classes": [
+      "Dynamic Programming",
+      "Sliding Window",
+      "Binary Search",
+      "Graph / BFS / DFS",
+      "Greedy",
+      "Hashing"
+    ],
+    "tag_priority_map": [
+      [
+        "Dynamic Programming",
+        [
+          "Dynamic Programming"
+        ]
+      ],
+      [
+        "Sliding Window",
+        [
+          "Sliding Window"
+        ]
+      ],
+      [
+        "Binary Search",
+        [
+          "Binary Search"
+        ]
+      ],
+      [
+        "Graph / BFS / DFS",
+        [
+          "Breadth-First Search",
+          "Depth-First Search",
+          "Graph",
+          "Topological Sort",
+          "Union Find",
+          "Shortest Path",
+          "Tree",
+          "Binary Tree"
+        ]
+      ],
+      [
+        "Greedy",
+        [
+          "Greedy"
+        ]
+      ],
+      [
+        "Hashing",
+        [
+          "Hash Table"
+        ]
+      ]
+    ],
+    "all_10_tag_priority_map": [
+      [
+        "Dynamic Programming",
+        [
+          "Dynamic Programming"
+        ]
+      ],
+      [
+        "Sliding Window",
+        [
+          "Sliding Window"
+        ]
+      ],
+      [
+        "Binary Search",
+        [
+          "Binary Search"
+        ]
+      ],
+      [
+        "Graph / BFS / DFS",
+        [
+          "Breadth-First Search",
+          "Depth-First Search",
+          "Graph",
+          "Topological Sort",
+          "Union Find",
+          "Shortest Path",
+          "Tree",
+          "Binary Tree"
+        ]
+      ],
+      [
+        "Greedy",
+        [
+          "Greedy"
+        ]
+      ],
+      [
+        "Hashing",
+        [
+          "Hash Table"
+        ]
+      ],
+      [
+        "Recursion / Backtracking",
+        [
+          "Backtracking",
+          "Recursion"
+        ]
+      ],
+      [
+        "Two Pointers",
+        [
+          "Two Pointers"
+        ]
+      ],
+      [
+        "Stack / Queue",
+        [
+          "Stack",
+          "Queue",
+          "Monotonic Stack",
+          "Monotonic Queue"
+        ]
+      ],
+      [
+        "Linked List",
+        [
+          "Linked List",
+          "Doubly-Linked List"
+        ]
+      ]
+    ],
+    "excluded_sparse_classes": {
+      "Recursion / Backtracking": "3 primary test (6 multi-label: Backtracking+Recursion; 3 Backtracking only)",
+      "Two Pointers": "4 primary test (8 multi-label)",
+      "Stack / Queue": "1 primary test (3 multi-label)",
+      "Linked List": "0 primary test (0 multi-label)"
+    },
+    "tfidf_logreg_grid": [
+      {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 8000,
+        "C": 0.5,
+        "class_weight": "balanced"
+      },
+      {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 8000,
+        "C": 1.0,
+        "class_weight": "balanced"
+      },
+      {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 8000,
+        "C": 2.0,
+        "class_weight": "balanced"
+      },
+      {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 8000,
+        "C": 4.0,
+        "class_weight": "balanced"
+      },
+      {
+        "ngram_range": [
+          1,
+          3
+        ],
+        "max_features": 12000,
+        "C": 2.0,
+        "class_weight": "balanced"
+      },
+      {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 8000,
+        "C": 1.0,
+        "class_weight": null
+      },
+      {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 8000,
+        "C": 2.0,
+        "class_weight": null
+      },
+      {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 8000,
+        "C": 4.0,
+        "class_weight": null
+      },
+      {
+        "ngram_range": [
+          1,
+          3
+        ],
+        "max_features": 12000,
+        "C": 4.0,
+        "class_weight": null
+      }
+    ],
+    "multilabel_tfidf_grid": [
+      {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 10000,
+        "C": 1.0,
+        "class_weight": "balanced"
+      },
+      {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 10000,
+        "C": 2.0,
+        "class_weight": "balanced"
+      },
+      {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 10000,
+        "C": 4.0,
+        "class_weight": "balanced"
+      },
+      {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 10000,
+        "C": 2.0,
+        "class_weight": null
+      },
+      {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 10000,
+        "C": 4.0,
+        "class_weight": null
+      }
+    ],
+    "transformer": {
+      "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+      "max_length": 256,
+      "batch_size": 16,
+      "epochs": 6,
+      "learning_rate": 3e-05,
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.1,
+      "class_weight_schemes": [
+        "unweighted",
+        "sqrt_inverse",
+        "inverse_freq"
+      ]
+    },
+    "bootstrap": {
+      "n_resamples": 2000,
+      "confidence": 0.95,
+      "seed": 42
+    }
+  },
+  "environment": {
+    "python": "3.11.5",
+    "platform": "macOS-27.3-arm64-arm-64bit",
+    "device": "mps",
+    "mps_available": true,
+    "cuda_available": false,
+    "sklearn": "1.9.1",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "torch": "2.16.0",
+    "transformers": "5.27.1"
+  },
+  "data_checksums_sha256": {
+    "train.jsonl": "ef7d64d34b092859607c1010bdd23540860a8cfff2ed7aeb0fe82e0ad524919b",
+    "test.jsonl": "aec951945feb555b4c72783519452a7a0437ca8c6e5624a83d0ae888718fa4ed"
+  },
+  "split_stats": {
+    "raw_train": 2641,
+    "raw_test": 228,
+    "raw_empty_tags_train": 0,
+    "raw_empty_tags_test": 11,
+    "raw_train_date_range": [
+      "2015-08-07",
+      "2024-07-28"
+    ],
+    "raw_test_date_range": [
+      "2024-08-04",
+      "2025-03-30"
+    ],
+    "exact_overlap_audit": {
+      "raw_task_id_overlap": 0,
+      "raw_question_id_overlap": 0,
+      "raw_norm_desc_overlap": 0,
+      "dropped_overlap_or_collision": 0
+    },
+    "dropped_overlap_or_collision": 0,
+    "train_size": 1424,
+    "val_size": 356,
+    "test_size": 154,
+    "train_date_range": [
+      "2015-08-07",
+      "2024-07-28"
+    ],
+    "test_date_range": [
+      "2024-08-04",
+      "2025-03-23"
+    ],
+    "train_class_distribution": {
+      "Dynamic Programming": 409,
+      "Sliding Window": 86,
+      "Binary Search": 154,
+      "Graph / BFS / DFS": 279,
+      "Greedy": 227,
+      "Hashing": 269
+    },
+    "val_class_distribution": {
+      "Dynamic Programming": 102,
+      "Sliding Window": 22,
+      "Binary Search": 38,
+      "Graph / BFS / DFS": 70,
+      "Greedy": 57,
+      "Hashing": 67
+    },
+    "test_class_distribution": {
+      "Dynamic Programming": 52,
+      "Sliding Window": 22,
+      "Binary Search": 18,
+      "Graph / BFS / DFS": 24,
+      "Greedy": 15,
+      "Hashing": 23
+    },
+    "multilabel_overlap_6class": {
+      "train": {
+        "count": 320,
+        "total": 1424,
+        "rate": 0.2247
+      },
+      "val": {
+        "count": 77,
+        "total": 356,
+        "rate": 0.2163
+      },
+      "test": {
+        "count": 46,
+        "total": 154,
+        "rate": 0.2987
+      },
+      "raw_train": {
+        "total_rows": 2641,
+        "matched_rows": 1780,
+        "matched_rate": 0.674,
+        "multi_label_rows_ge_2": 397,
+        "multi_label_rate_of_matched": 0.223,
+        "multi_label_rate_of_all": 0.1503,
+        "pattern_count_histogram": {
+          "0": 861,
+          "1": 1383,
+          "2": 363,
+          "3": 33,
+          "4": 1
+        },
+        "per_class_multi_label_support": {
+          "Dynamic Programming": 511,
+          "Sliding Window": 122,
+          "Binary Search": 246,
+          "Graph / BFS / DFS": 420,
+          "Greedy": 373,
+          "Hashing": 540
+        },
+        "per_class_primary_support": {
+          "Dynamic Programming": 511,
+          "Sliding Window": 108,
+          "Binary Search": 192,
+          "Graph / BFS / DFS": 349,
+          "Greedy": 284,
+          "Hashing": 336
+        },
+        "top_cooccurring_pairs": [
+          {
+            "pair": [
+              "Dynamic Programming",
+              "Graph / BFS / DFS"
+            ],
+            "count": 59
+          },
+          {
+            "pair": [
+              "Sliding Window",
+              "Hashing"
+            ],
+            "count": 53
+          },
+          {
+            "pair": [
+              "Greedy",
+              "Hashing"
+            ],
+            "count": 52
+          },
+          {
+            "pair": [
+              "Dynamic Programming",
+              "Greedy"
+            ],
+            "count": 51
+          },
+          {
+            "pair": [
+              "Graph / BFS / DFS",
+              "Hashing"
+            ],
+            "count": 51
+          },
+          {
+            "pair": [
+              "Dynamic Programming",
+              "Hashing"
+            ],
+            "count": 37
+          },
+          {
+            "pair": [
+              "Binary Search",
+              "Hashing"
+            ],
+            "count": 34
+          },
+          {
+            "pair": [
+              "Binary Search",
+              "Greedy"
+            ],
+            "count": 34
+          },
+          {
+            "pair": [
+              "Dynamic Programming",
+              "Binary Search"
+            ],
+            "count": 29
+          },
+          {
+            "pair": [
+              "Sliding Window",
+              "Binary Search"
+            ],
+            "count": 28
+          }
+        ]
+      },
+      "raw_test": {
+        "total_rows": 228,
+        "matched_rows": 154,
+        "matched_rate": 0.6754,
+        "multi_label_rows_ge_2": 46,
+        "multi_label_rate_of_matched": 0.2987,
+        "multi_label_rate_of_all": 0.2018,
+        "pattern_count_histogram": {
+          "0": 74,
+          "1": 108,
+          "2": 43,
+          "3": 3
+        },
+        "per_class_multi_label_support": {
+          "Dynamic Programming": 52,
+          "Sliding Window": 22,
+          "Binary Search": 25,
+          "Graph / BFS / DFS": 27,
+          "Greedy": 26,
+          "Hashing": 51
+        },
+        "per_class_primary_support": {
+          "Dynamic Programming": 52,
+          "Sliding Window": 22,
+          "Binary Search": 18,
+          "Graph / BFS / DFS": 24,
+          "Greedy": 15,
+          "Hashing": 23
+        },
+        "top_cooccurring_pairs": [
+          {
+            "pair": [
+              "Sliding Window",
+              "Hashing"
+            ],
+            "count": 9
+          },
+          {
+            "pair": [
+              "Dynamic Programming",
+              "Hashing"
+            ],
+            "count": 8
+          },
+          {
+            "pair": [
+              "Graph / BFS / DFS",
+              "Hashing"
+            ],
+            "count": 8
+          },
+          {
+            "pair": [
+              "Sliding Window",
+              "Binary Search"
+            ],
+            "count": 5
+          },
+          {
+            "pair": [
+              "Binary Search",
+              "Greedy"
+            ],
+            "count": 5
+          },
+          {
+            "pair": [
+              "Dynamic Programming",
+              "Greedy"
+            ],
+            "count": 4
+          },
+          {
+            "pair": [
+              "Greedy",
+              "Hashing"
+            ],
+            "count": 3
+          },
+          {
+            "pair": [
+              "Dynamic Programming",
+              "Binary Search"
+            ],
+            "count": 2
+          },
+          {
+            "pair": [
+              "Binary Search",
+              "Hashing"
+            ],
+            "count": 2
+          },
+          {
+            "pair": [
+              "Dynamic Programming",
+              "Graph / BFS / DFS"
+            ],
+            "count": 2
+          }
+        ]
+      }
+    },
+    "all_10_classes_support": {
+      "train_full_raw": {
+        "total_rows": 2641,
+        "matched_rows": 2016,
+        "matched_rate": 0.7633,
+        "multi_label_rows_ge_2": 631,
+        "multi_label_rate_of_matched": 0.313,
+        "multi_label_rate_of_all": 0.2389,
+        "pattern_count_histogram": {
+          "0": 625,
+          "1": 1385,
+          "2": 528,
+          "3": 96,
+          "4": 7
+        },
+        "per_class_multi_label_support": {
+          "Dynamic Programming": 511,
+          "Sliding Window": 122,
+          "Binary Search": 246,
+          "Graph / BFS / DFS": 420,
+          "Greedy": 373,
+          "Hashing": 540,
+          "Recursion / Backtracking": 137,
+          "Two Pointers": 195,
+          "Stack / Queue": 165,
+          "Linked List": 48
+        },
+        "per_class_primary_support": {
+          "Dynamic Programming": 511,
+          "Sliding Window": 108,
+          "Binary Search": 192,
+          "Graph / BFS / DFS": 349,
+          "Greedy": 284,
+          "Hashing": 336,
+          "Recursion / Backtracking": 74,
+          "Two Pointers": 90,
+          "Stack / Queue": 57,
+          "Linked List": 15
+        },
+        "top_cooccurring_pairs": [
+          {
+            "pair": [
+              "Dynamic Programming",
+              "Graph / BFS / DFS"
+            ],
+            "count": 59
+          },
+          {
+            "pair": [
+              "Sliding Window",
+              "Hashing"
+            ],
+            "count": 53
+          },
+          {
+            "pair": [
+              "Greedy",
+              "Hashing"
+            ],
+            "count": 52
+          },
+          {
+            "pair": [
+              "Dynamic Programming",
+              "Greedy"
+            ],
+            "count": 51
+          },
+          {
+            "pair": [
+              "Graph / BFS / DFS",
+              "Hashing"
+            ],
+            "count": 51
+          },
+          {
+            "pair": [
+              "Binary Search",
+              "Two Pointers"
+            ],
+            "count": 45
+          },
+          {
+            "pair": [
+              "Dynamic Programming",
+              "Hashing"
+            ],
+            "count": 37
+          },
+          {
+            "pair": [
+              "Dynamic Programming",
+              "Recursion / Backtracking"
+            ],
+            "count": 36
+          },
+          {
+            "pair": [
+              "Greedy",
+              "Two Pointers"
+            ],
+            "count": 35
+          },
+          {
+            "pair": [
+              "Binary Search",
+              "Hashing"
+            ],
+            "count": 34
+          }
+        ]
+      },
+      "test_raw": {
+        "total_rows": 228,
+        "matched_rows": 162,
+        "matched_rate": 0.7105,
+        "multi_label_rows_ge_2": 52,
+        "multi_label_rate_of_matched": 0.321,
+        "multi_label_rate_of_all": 0.2281,
+        "pattern_count_histogram": {
+          "0": 66,
+          "1": 110,
+          "2": 46,
+          "3": 6
+        },
+        "per_class_multi_label_support": {
+          "Dynamic Programming": 52,
+          "Sliding Window": 22,
+          "Binary Search": 25,
+          "Graph / BFS / DFS": 27,
+          "Greedy": 26,
+          "Hashing": 51,
+          "Recursion / Backtracking": 6,
+          "Two Pointers": 8,
+          "Stack / Queue": 3,
+          "Linked List": 0
+        },
+        "per_class_primary_support": {
+          "Dynamic Programming": 52,
+          "Sliding Window": 22,
+          "Binary Search": 18,
+          "Graph / BFS / DFS": 24,
+          "Greedy": 15,
+          "Hashing": 23,
+          "Recursion / Backtracking": 3,
+          "Two Pointers": 4,
+          "Stack / Queue": 1,
+          "Linked List": 0
+        },
+        "top_cooccurring_pairs": [
+          {
+            "pair": [
+              "Sliding Window",
+              "Hashing"
+            ],
+            "count": 9
+          },
+          {
+            "pair": [
+              "Dynamic Programming",
+              "Hashing"
+            ],
+            "count": 8
+          },
+          {
+            "pair": [
+              "Graph / BFS / DFS",
+              "Hashing"
+            ],
+            "count": 8
+          },
+          {
+            "pair": [
+              "Sliding Window",
+              "Binary Search"
+            ],
+            "count": 5
+          },
+          {
+            "pair": [
+              "Binary Search",
+              "Greedy"
+            ],
+            "count": 5
+          },
+          {
+            "pair": [
+              "Dynamic Programming",
+              "Greedy"
+            ],
+            "count": 4
+          },
+          {
+            "pair": [
+              "Dynamic Programming",
+              "Two Pointers"
+            ],
+            "count": 3
+          },
+          {
+            "pair": [
+              "Greedy",
+              "Hashing"
+            ],
+            "count": 3
+          },
+          {
+            "pair": [
+              "Dynamic Programming",
+              "Binary Search"
+            ],
+            "count": 2
+          },
+          {
+            "pair": [
+              "Binary Search",
+              "Hashing"
+            ],
+            "count": 2
+          }
+        ]
+      }
+    }
+  },
+  "near_duplicate_audit": {
+    "cosine_threshold": 0.9,
+    "val_to_train": {
+      "count_ge_threshold": 10,
+      "count_ge_0_80": 14,
+      "max_cosine": 0.995,
+      "top_pairs": [
+        {
+          "cosine": 0.995,
+          "left_task_id": "count-beautiful-substrings-i",
+          "left_label": "Hashing",
+          "right_task_id": "count-beautiful-substrings-ii",
+          "right_label": "Hashing"
+        },
+        {
+          "cosine": 0.9922,
+          "left_task_id": "find-beautiful-indices-in-the-given-array-ii",
+          "left_label": "Binary Search",
+          "right_task_id": "find-beautiful-indices-in-the-given-array-i",
+          "right_label": "Binary Search"
+        },
+        {
+          "cosine": 0.9911,
+          "left_task_id": "find-longest-special-substring-that-occurs-thrice-i",
+          "left_label": "Sliding Window",
+          "right_task_id": "find-longest-special-substring-that-occurs-thrice-ii",
+          "right_label": "Sliding Window"
+        },
+        {
+          "cosine": 0.9902,
+          "left_task_id": "maximum-total-reward-using-operations-i",
+          "left_label": "Dynamic Programming",
+          "right_task_id": "maximum-total-reward-using-operations-ii",
+          "right_label": "Dynamic Programming"
+        },
+        {
+          "cosine": 0.9865,
+          "left_task_id": "count-the-number-of-incremovable-subarrays-ii",
+          "left_label": "Binary Search",
+          "right_task_id": "count-the-number-of-incremovable-subarrays-i",
+          "right_label": "Binary Search"
+        }
+      ]
+    },
+    "test_to_train_plus_val": {
+      "count_ge_threshold": 0,
+      "count_ge_0_80": 0,
+      "max_cosine": 0.7175,
+      "top_pairs": [
+        {
+          "cosine": 0.7175,
+          "left_task_id": "maximize-the-number-of-target-nodes-after-connecting-trees-ii",
+          "left_label": "Graph / BFS / DFS",
+          "right_task_id": "find-minimum-diameter-after-merging-two-trees",
+          "right_label": "Graph / BFS / DFS"
+        },
+        {
+          "cosine": 0.7111,
+          "left_task_id": "maximize-the-number-of-target-nodes-after-connecting-trees-i",
+          "left_label": "Graph / BFS / DFS",
+          "right_task_id": "find-minimum-diameter-after-merging-two-trees",
+          "right_label": "Graph / BFS / DFS"
+        },
+        {
+          "cosine": 0.5821,
+          "left_task_id": "find-the-last-marked-nodes-in-tree",
+          "left_label": "Graph / BFS / DFS",
+          "right_task_id": "time-taken-to-mark-all-nodes",
+          "right_label": "Dynamic Programming"
+        },
+        {
+          "cosine": 0.4594,
+          "left_task_id": "count-connected-components-in-lcm-graph",
+          "left_label": "Graph / BFS / DFS",
+          "right_task_id": "count-the-number-of-complete-components",
+          "right_label": "Graph / BFS / DFS"
+        },
+        {
+          "cosine": 0.4328,
+          "left_task_id": "find-subtree-sizes-after-changes",
+          "left_label": "Graph / BFS / DFS",
+          "right_task_id": "longest-path-with-different-adjacent-characters",
+          "right_label": "Graph / BFS / DFS"
+        }
+      ]
+    },
+    "base_slug_overlap_train_val": [
+      "cherry-pickup",
+      "closest-binary-search-tree-value",
+      "contains-duplicate",
+      "count-beautiful-substrings",
+      "count-the-number-of-incremovable-subarrays",
+      "distinct-subsequences",
+      "find-all-possible-stable-binary-arrays",
+      "find-beautiful-indices-in-the-given-array",
+      "find-longest-special-substring-that-occurs-thrice",
+      "find-the-maximum-length-of-a-good-subsequence",
+      "find-the-maximum-length-of-valid-subsequence",
+      "house-robber",
+      "jump-game",
+      "longest-increasing-subsequence",
+      "longest-palindromic-subsequence",
+      "lowest-common-ancestor-of-a-binary-tree",
+      "max-chunks-to-make-sorted",
+      "maximum-array-hopping-score",
+      "maximum-number-of-integers-to-choose-from-a-range",
+      "maximum-total-reward-using-operations",
+      "meeting-rooms",
+      "next-greater-element",
+      "number-of-distinct-islands",
+      "parallel-courses",
+      "put-boxes-into-the-warehouse",
+      "search-in-rotated-sorted-array",
+      "stone-game",
+      "task-scheduler",
+      "the-maze",
+      "ugly-number",
+      "word-pattern"
+    ],
+    "base_slug_overlap_train_val_count": 31,
+    "base_slug_overlap_trainval_test": [
+      "paint-house"
+    ],
+    "base_slug_overlap_trainval_test_count": 1
+  },
+  "token_truncation_audit": {
+    "train": {
+      "median_tokens": 322,
+      "p90_tokens": 571,
+      "max_tokens": 1151,
+      "gt_256_count": 1002,
+      "gt_256_rate": 0.7037,
+      "gt_384_count": 504,
+      "gt_384_rate": 0.3539
+    },
+    "val": {
+      "median_tokens": 335,
+      "p90_tokens": 551,
+      "max_tokens": 1023,
+      "gt_256_count": 247,
+      "gt_256_rate": 0.6938,
+      "gt_384_count": 126,
+      "gt_384_rate": 0.3539
+    },
+    "test": {
+      "median_tokens": 364,
+      "p90_tokens": 588,
+      "max_tokens": 862,
+      "gt_256_count": 134,
+      "gt_256_rate": 0.8701,
+      "gt_384_count": 67,
+      "gt_384_rate": 0.4351
+    }
+  },
+  "selection_criterion": "val_macro_f1 (strictly no test-set peeking)",
+  "selected_best_model": "tfidf_logistic_regression",
+  "models": [
+    {
+      "model": "rule_based_keyword_classifier",
+      "family": "rule_based",
+      "description": "Existing AlgoLens backend/app/core/classifier.py (10 patterns, 95 keywords); predictions outside the 6 evaluated classes are counted as OUT_OF_SET (incorrect in accuracy/recall/F1, omitted from the 6x6 confusion matrix).",
+      "elapsed_sec": 0.399,
+      "test_out_of_set_predictions": 16,
+      "val_metrics": {
+        "accuracy": 0.3258,
+        "macro_precision": 0.3212,
+        "macro_recall": 0.2944,
+        "macro_f1": 0.3019,
+        "weighted_f1": 0.3315,
+        "out_of_set_count": 65,
+        "out_of_set_breakdown": {
+          "OUT_OF_SET": 65
+        },
+        "confusion_matrix": [
+          [
+            41,
+            8,
+            4,
+            12,
+            0,
+            19
+          ],
+          [
+            11,
+            7,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            12,
+            3,
+            5,
+            1,
+            0,
+            11
+          ],
+          [
+            12,
+            0,
+            7,
+            40,
+            0,
+            2
+          ],
+          [
+            40,
+            1,
+            0,
+            0,
+            0,
+            7
+          ],
+          [
+            10,
+            8,
+            3,
+            2,
+            0,
+            23
+          ]
+        ],
+        "confusion_matrix_sum": 291,
+        "predicted_class_counts": {
+          "Dynamic Programming": 126,
+          "Sliding Window": 27,
+          "Binary Search": 20,
+          "Graph / BFS / DFS": 55,
+          "Greedy": 0,
+          "Hashing": 63
+        },
+        "per_class": {
+          "Dynamic Programming": {
+            "precision": 0.3254,
+            "recall": 0.402,
+            "f1": 0.3596,
+            "support": 102
+          },
+          "Sliding Window": {
+            "precision": 0.2593,
+            "recall": 0.3182,
+            "f1": 0.2857,
+            "support": 22
+          },
+          "Binary Search": {
+            "precision": 0.25,
+            "recall": 0.1316,
+            "f1": 0.1724,
+            "support": 38
+          },
+          "Graph / BFS / DFS": {
+            "precision": 0.7273,
+            "recall": 0.5714,
+            "f1": 0.64,
+            "support": 70
+          },
+          "Greedy": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 57
+          },
+          "Hashing": {
+            "precision": 0.3651,
+            "recall": 0.3433,
+            "f1": 0.3538,
+            "support": 67
+          }
+        }
+      },
+      "test_metrics": {
+        "accuracy": 0.3442,
+        "macro_precision": 0.3914,
+        "macro_recall": 0.2713,
+        "macro_f1": 0.289,
+        "weighted_f1": 0.3383,
+        "out_of_set_count": 16,
+        "out_of_set_breakdown": {
+          "OUT_OF_SET": 16
+        },
+        "confusion_matrix": [
+          [
+            28,
+            5,
+            1,
+            1,
+            0,
+            13
+          ],
+          [
+            8,
+            7,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            14,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            0,
+            0,
+            13,
+            0,
+            4
+          ],
+          [
+            12,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            10,
+            3,
+            0,
+            0,
+            0,
+            4
+          ]
+        ],
+        "confusion_matrix_sum": 138,
+        "predicted_class_counts": {
+          "Dynamic Programming": 79,
+          "Sliding Window": 17,
+          "Binary Search": 2,
+          "Graph / BFS / DFS": 14,
+          "Greedy": 0,
+          "Hashing": 26
+        },
+        "per_class": {
+          "Dynamic Programming": {
+            "precision": 0.3544,
+            "recall": 0.5385,
+            "f1": 0.4275,
+            "support": 52
+          },
+          "Sliding Window": {
+            "precision": 0.4118,
+            "recall": 0.3182,
+            "f1": 0.359,
+            "support": 22
+          },
+          "Binary Search": {
+            "precision": 0.5,
+            "recall": 0.0556,
+            "f1": 0.1,
+            "support": 18
+          },
+          "Graph / BFS / DFS": {
+            "precision": 0.9286,
+            "recall": 0.5417,
+            "f1": 0.6842,
+            "support": 24
+          },
+          "Greedy": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 15
+          },
+          "Hashing": {
+            "precision": 0.1538,
+            "recall": 0.1739,
+            "f1": 0.1633,
+            "support": 23
+          }
+        }
+      },
+      "selected_by_val": false,
+      "test_macro_f1_bootstrap_ci": {
+        "point": 0.289,
+        "ci_low": 0.2239,
+        "ci_high": 0.3509,
+        "std": 0.0328,
+        "n_resamples": 2000,
+        "confidence": 0.95,
+        "seed": 42
+      }
+    },
+    {
+      "model": "tfidf_logistic_regression",
+      "family": "linear_tfidf",
+      "best_hyperparameters": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 8000,
+        "C": 2.0,
+        "class_weight": "balanced",
+        "sublinear_tf": true,
+        "min_df": 2
+      },
+      "tuning_history": [
+        {
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 8000,
+          "C": 0.5,
+          "class_weight": "balanced",
+          "val_macro_f1": 0.5434
+        },
+        {
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 8000,
+          "C": 1.0,
+          "class_weight": "balanced",
+          "val_macro_f1": 0.5568
+        },
+        {
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 8000,
+          "C": 2.0,
+          "class_weight": "balanced",
+          "val_macro_f1": 0.5627
+        },
+        {
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 8000,
+          "C": 4.0,
+          "class_weight": "balanced",
+          "val_macro_f1": 0.5595
+        },
+        {
+          "ngram_range": [
+            1,
+            3
+          ],
+          "max_features": 12000,
+          "C": 2.0,
+          "class_weight": "balanced",
+          "val_macro_f1": 0.5454
+        },
+        {
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 8000,
+          "C": 1.0,
+          "class_weight": null,
+          "val_macro_f1": 0.4979
+        },
+        {
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 8000,
+          "C": 2.0,
+          "class_weight": null,
+          "val_macro_f1": 0.5285
+        },
+        {
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 8000,
+          "C": 4.0,
+          "class_weight": null,
+          "val_macro_f1": 0.5373
+        },
+        {
+          "ngram_range": [
+            1,
+            3
+          ],
+          "max_features": 12000,
+          "C": 4.0,
+          "class_weight": null,
+          "val_macro_f1": 0.5265
+        }
+      ],
+      "elapsed_sec": 7.31,
+      "val_metrics": {
+        "accuracy": 0.5787,
+        "macro_precision": 0.5651,
+        "macro_recall": 0.5629,
+        "macro_f1": 0.5627,
+        "weighted_f1": 0.5764,
+        "out_of_set_count": 0,
+        "out_of_set_breakdown": {},
+        "confusion_matrix": [
+          [
+            52,
+            5,
+            5,
+            15,
+            15,
+            10
+          ],
+          [
+            1,
+            12,
+            4,
+            0,
+            3,
+            2
+          ],
+          [
+            9,
+            1,
+            15,
+            0,
+            5,
+            8
+          ],
+          [
+            4,
+            0,
+            2,
+            57,
+            3,
+            4
+          ],
+          [
+            15,
+            0,
+            8,
+            1,
+            26,
+            7
+          ],
+          [
+            10,
+            1,
+            5,
+            2,
+            5,
+            44
+          ]
+        ],
+        "confusion_matrix_sum": 356,
+        "predicted_class_counts": {
+          "Dynamic Programming": 91,
+          "Sliding Window": 19,
+          "Binary Search": 39,
+          "Graph / BFS / DFS": 75,
+          "Greedy": 57,
+          "Hashing": 75
+        },
+        "per_class": {
+          "Dynamic Programming": {
+            "precision": 0.5714,
+            "recall": 0.5098,
+            "f1": 0.5389,
+            "support": 102
+          },
+          "Sliding Window": {
+            "precision": 0.6316,
+            "recall": 0.5455,
+            "f1": 0.5854,
+            "support": 22
+          },
+          "Binary Search": {
+            "precision": 0.3846,
+            "recall": 0.3947,
+            "f1": 0.3896,
+            "support": 38
+          },
+          "Graph / BFS / DFS": {
+            "precision": 0.76,
+            "recall": 0.8143,
+            "f1": 0.7862,
+            "support": 70
+          },
+          "Greedy": {
+            "precision": 0.4561,
+            "recall": 0.4561,
+            "f1": 0.4561,
+            "support": 57
+          },
+          "Hashing": {
+            "precision": 0.5867,
+            "recall": 0.6567,
+            "f1": 0.6197,
+            "support": 67
+          }
+        }
+      },
+      "test_metrics": {
+        "accuracy": 0.5,
+        "macro_precision": 0.5025,
+        "macro_recall": 0.4917,
+        "macro_f1": 0.4891,
+        "weighted_f1": 0.5136,
+        "out_of_set_count": 0,
+        "out_of_set_breakdown": {},
+        "confusion_matrix": [
+          [
+            25,
+            1,
+            6,
+            2,
+            11,
+            7
+          ],
+          [
+            2,
+            13,
+            1,
+            0,
+            2,
+            4
+          ],
+          [
+            1,
+            6,
+            6,
+            1,
+            2,
+            2
+          ],
+          [
+            4,
+            0,
+            0,
+            16,
+            2,
+            2
+          ],
+          [
+            6,
+            1,
+            2,
+            0,
+            6,
+            0
+          ],
+          [
+            4,
+            2,
+            1,
+            0,
+            5,
+            11
+          ]
+        ],
+        "confusion_matrix_sum": 154,
+        "predicted_class_counts": {
+          "Dynamic Programming": 42,
+          "Sliding Window": 23,
+          "Binary Search": 16,
+          "Graph / BFS / DFS": 19,
+          "Greedy": 28,
+          "Hashing": 26
+        },
+        "per_class": {
+          "Dynamic Programming": {
+            "precision": 0.5952,
+            "recall": 0.4808,
+            "f1": 0.5319,
+            "support": 52
+          },
+          "Sliding Window": {
+            "precision": 0.5652,
+            "recall": 0.5909,
+            "f1": 0.5778,
+            "support": 22
+          },
+          "Binary Search": {
+            "precision": 0.375,
+            "recall": 0.3333,
+            "f1": 0.3529,
+            "support": 18
+          },
+          "Graph / BFS / DFS": {
+            "precision": 0.8421,
+            "recall": 0.6667,
+            "f1": 0.7442,
+            "support": 24
+          },
+          "Greedy": {
+            "precision": 0.2143,
+            "recall": 0.4,
+            "f1": 0.2791,
+            "support": 15
+          },
+          "Hashing": {
+            "precision": 0.4231,
+            "recall": 0.4783,
+            "f1": 0.449,
+            "support": 23
+          }
+        }
+      },
+      "selected_by_val": true,
+      "test_macro_f1_bootstrap_ci": {
+        "point": 0.4891,
+        "ci_low": 0.4074,
+        "ci_high": 0.5617,
+        "std": 0.0398,
+        "n_resamples": 2000,
+        "confidence": 0.95,
+        "seed": 42
+      }
+    },
+    {
+      "model": "hf_finetuned:sentence-transformers/all-MiniLM-L6-v2:unweighted",
+      "family": "transformer",
+      "class_weight_scheme": "unweighted",
+      "class_weights": {
+        "Dynamic Programming": 1.0,
+        "Sliding Window": 1.0,
+        "Binary Search": 1.0,
+        "Graph / BFS / DFS": 1.0,
+        "Greedy": 1.0,
+        "Hashing": 1.0
+      },
+      "device": "mps",
+      "hyperparameters": {
+        "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+        "max_length": 256,
+        "batch_size": 16,
+        "epochs": 6,
+        "learning_rate": 3e-05,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "class_weight_schemes": [
+          "unweighted",
+          "sqrt_inverse",
+          "inverse_freq"
+        ],
+        "class_weight_scheme": "unweighted",
+        "loss": "unweighted_cross_entropy",
+        "optimizer": "AdamW",
+        "grad_clip": 1.0,
+        "dynamic_padding": true
+      },
+      "best_epoch": 6,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.7122,
+          "val_loss": 1.5597,
+          "val_macro_f1": 0.2035,
+          "val_accuracy": 0.4017
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.491,
+          "val_loss": 1.4121,
+          "val_macro_f1": 0.259,
+          "val_accuracy": 0.441
+        },
+        {
+          "epoch": 3,
+          "train_loss": 1.3373,
+          "val_loss": 1.3084,
+          "val_macro_f1": 0.3278,
+          "val_accuracy": 0.4972
+        },
+        {
+          "epoch": 4,
+          "train_loss": 1.2269,
+          "val_loss": 1.2583,
+          "val_macro_f1": 0.3408,
+          "val_accuracy": 0.5084
+        },
+        {
+          "epoch": 5,
+          "train_loss": 1.1384,
+          "val_loss": 1.2459,
+          "val_macro_f1": 0.3421,
+          "val_accuracy": 0.5
+        },
+        {
+          "epoch": 6,
+          "train_loss": 1.0786,
+          "val_loss": 1.2405,
+          "val_macro_f1": 0.3523,
+          "val_accuracy": 0.5056
+        }
+      ],
+      "elapsed_sec": 160.15,
+      "val_metrics": {
+        "accuracy": 0.5056,
+        "macro_precision": 0.488,
+        "macro_recall": 0.3867,
+        "macro_f1": 0.3523,
+        "weighted_f1": 0.4509,
+        "out_of_set_count": 0,
+        "out_of_set_breakdown": {},
+        "confusion_matrix": [
+          [
+            71,
+            0,
+            0,
+            10,
+            8,
+            13
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            7,
+            11
+          ],
+          [
+            14,
+            0,
+            1,
+            1,
+            5,
+            17
+          ],
+          [
+            7,
+            0,
+            0,
+            55,
+            2,
+            6
+          ],
+          [
+            43,
+            0,
+            0,
+            1,
+            8,
+            5
+          ],
+          [
+            11,
+            0,
+            0,
+            4,
+            7,
+            45
+          ]
+        ],
+        "confusion_matrix_sum": 356,
+        "predicted_class_counts": {
+          "Dynamic Programming": 150,
+          "Sliding Window": 0,
+          "Binary Search": 1,
+          "Graph / BFS / DFS": 71,
+          "Greedy": 37,
+          "Hashing": 97
+        },
+        "per_class": {
+          "Dynamic Programming": {
+            "precision": 0.4733,
+            "recall": 0.6961,
+            "f1": 0.5635,
+            "support": 102
+          },
+          "Sliding Window": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 22
+          },
+          "Binary Search": {
+            "precision": 1.0,
+            "recall": 0.0263,
+            "f1": 0.0513,
+            "support": 38
+          },
+          "Graph / BFS / DFS": {
+            "precision": 0.7746,
+            "recall": 0.7857,
+            "f1": 0.7801,
+            "support": 70
+          },
+          "Greedy": {
+            "precision": 0.2162,
+            "recall": 0.1404,
+            "f1": 0.1702,
+            "support": 57
+          },
+          "Hashing": {
+            "precision": 0.4639,
+            "recall": 0.6716,
+            "f1": 0.5488,
+            "support": 67
+          }
+        }
+      },
+      "test_metrics": {
+        "accuracy": 0.4416,
+        "macro_precision": 0.2835,
+        "macro_recall": 0.3298,
+        "macro_f1": 0.3003,
+        "weighted_f1": 0.3883,
+        "out_of_set_count": 0,
+        "out_of_set_breakdown": {},
+        "confusion_matrix": [
+          [
+            40,
+            0,
+            0,
+            2,
+            4,
+            6
+          ],
+          [
+            2,
+            0,
+            0,
+            1,
+            10,
+            9
+          ],
+          [
+            8,
+            0,
+            0,
+            1,
+            6,
+            3
+          ],
+          [
+            5,
+            0,
+            0,
+            17,
+            1,
+            1
+          ],
+          [
+            13,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            9,
+            0,
+            0,
+            0,
+            4,
+            10
+          ]
+        ],
+        "confusion_matrix_sum": 154,
+        "predicted_class_counts": {
+          "Dynamic Programming": 77,
+          "Sliding Window": 0,
+          "Binary Search": 0,
+          "Graph / BFS / DFS": 21,
+          "Greedy": 26,
+          "Hashing": 30
+        },
+        "per_class": {
+          "Dynamic Programming": {
+            "precision": 0.5195,
+            "recall": 0.7692,
+            "f1": 0.6202,
+            "support": 52
+          },
+          "Sliding Window": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 22
+          },
+          "Binary Search": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 18
+          },
+          "Graph / BFS / DFS": {
+            "precision": 0.8095,
+            "recall": 0.7083,
+            "f1": 0.7556,
+            "support": 24
+          },
+          "Greedy": {
+            "precision": 0.0385,
+            "recall": 0.0667,
+            "f1": 0.0488,
+            "support": 15
+          },
+          "Hashing": {
+            "precision": 0.3333,
+            "recall": 0.4348,
+            "f1": 0.3774,
+            "support": 23
+          }
+        }
+      },
+      "selected_by_val": false,
+      "test_macro_f1_bootstrap_ci": {
+        "point": 0.3003,
+        "ci_low": 0.2516,
+        "ci_high": 0.3457,
+        "std": 0.0238,
+        "n_resamples": 2000,
+        "confidence": 0.95,
+        "seed": 42
+      }
+    },
+    {
+      "model": "hf_finetuned:sentence-transformers/all-MiniLM-L6-v2:sqrt_inverse",
+      "family": "transformer",
+      "class_weight_scheme": "sqrt_inverse",
+      "class_weights": {
+        "Dynamic Programming": 0.698,
+        "Sliding Window": 1.5221,
+        "Binary Search": 1.1374,
+        "Graph / BFS / DFS": 0.8451,
+        "Greedy": 0.9369,
+        "Hashing": 0.8606
+      },
+      "device": "mps",
+      "hyperparameters": {
+        "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+        "max_length": 256,
+        "batch_size": 16,
+        "epochs": 6,
+        "learning_rate": 3e-05,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "class_weight_schemes": [
+          "unweighted",
+          "sqrt_inverse",
+          "inverse_freq"
+        ],
+        "class_weight_scheme": "sqrt_inverse",
+        "loss": "sqrt_inverse_cross_entropy",
+        "optimizer": "AdamW",
+        "grad_clip": 1.0,
+        "dynamic_padding": true
+      },
+      "best_epoch": 6,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.7385,
+          "val_loss": 1.5893,
+          "val_macro_f1": 0.2505,
+          "val_accuracy": 0.3764
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.5207,
+          "val_loss": 1.4262,
+          "val_macro_f1": 0.4113,
+          "val_accuracy": 0.4831
+        },
+        {
+          "epoch": 3,
+          "train_loss": 1.3499,
+          "val_loss": 1.3152,
+          "val_macro_f1": 0.4576,
+          "val_accuracy": 0.5281
+        },
+        {
+          "epoch": 4,
+          "train_loss": 1.2346,
+          "val_loss": 1.2693,
+          "val_macro_f1": 0.4724,
+          "val_accuracy": 0.5225
+        },
+        {
+          "epoch": 5,
+          "train_loss": 1.1497,
+          "val_loss": 1.2493,
+          "val_macro_f1": 0.4926,
+          "val_accuracy": 0.5365
+        },
+        {
+          "epoch": 6,
+          "train_loss": 1.0851,
+          "val_loss": 1.2442,
+          "val_macro_f1": 0.5039,
+          "val_accuracy": 0.5478
+        }
+      ],
+      "elapsed_sec": 149.81,
+      "val_metrics": {
+        "accuracy": 0.5478,
+        "macro_precision": 0.5108,
+        "macro_recall": 0.5151,
+        "macro_f1": 0.5039,
+        "weighted_f1": 0.5328,
+        "out_of_set_count": 0,
+        "out_of_set_breakdown": {},
+        "confusion_matrix": [
+          [
+            56,
+            6,
+            3,
+            13,
+            15,
+            9
+          ],
+          [
+            2,
+            13,
+            1,
+            0,
+            4,
+            2
+          ],
+          [
+            10,
+            1,
+            4,
+            1,
+            8,
+            14
+          ],
+          [
+            4,
+            0,
+            2,
+            56,
+            4,
+            4
+          ],
+          [
+            29,
+            0,
+            1,
+            1,
+            23,
+            3
+          ],
+          [
+            7,
+            4,
+            2,
+            4,
+            7,
+            43
+          ]
+        ],
+        "confusion_matrix_sum": 356,
+        "predicted_class_counts": {
+          "Dynamic Programming": 108,
+          "Sliding Window": 24,
+          "Binary Search": 13,
+          "Graph / BFS / DFS": 75,
+          "Greedy": 61,
+          "Hashing": 75
+        },
+        "per_class": {
+          "Dynamic Programming": {
+            "precision": 0.5185,
+            "recall": 0.549,
+            "f1": 0.5333,
+            "support": 102
+          },
+          "Sliding Window": {
+            "precision": 0.5417,
+            "recall": 0.5909,
+            "f1": 0.5652,
+            "support": 22
+          },
+          "Binary Search": {
+            "precision": 0.3077,
+            "recall": 0.1053,
+            "f1": 0.1569,
+            "support": 38
+          },
+          "Graph / BFS / DFS": {
+            "precision": 0.7467,
+            "recall": 0.8,
+            "f1": 0.7724,
+            "support": 70
+          },
+          "Greedy": {
+            "precision": 0.377,
+            "recall": 0.4035,
+            "f1": 0.3898,
+            "support": 57
+          },
+          "Hashing": {
+            "precision": 0.5733,
+            "recall": 0.6418,
+            "f1": 0.6056,
+            "support": 67
+          }
+        }
+      },
+      "test_metrics": {
+        "accuracy": 0.513,
+        "macro_precision": 0.4744,
+        "macro_recall": 0.4642,
+        "macro_f1": 0.458,
+        "weighted_f1": 0.5018,
+        "out_of_set_count": 0,
+        "out_of_set_breakdown": {},
+        "confusion_matrix": [
+          [
+            31,
+            4,
+            4,
+            3,
+            9,
+            1
+          ],
+          [
+            2,
+            15,
+            0,
+            1,
+            3,
+            1
+          ],
+          [
+            6,
+            3,
+            1,
+            1,
+            5,
+            2
+          ],
+          [
+            4,
+            0,
+            0,
+            18,
+            0,
+            2
+          ],
+          [
+            10,
+            0,
+            0,
+            0,
+            4,
+            1
+          ],
+          [
+            7,
+            2,
+            0,
+            1,
+            3,
+            10
+          ]
+        ],
+        "confusion_matrix_sum": 154,
+        "predicted_class_counts": {
+          "Dynamic Programming": 60,
+          "Sliding Window": 24,
+          "Binary Search": 5,
+          "Graph / BFS / DFS": 24,
+          "Greedy": 24,
+          "Hashing": 17
+        },
+        "per_class": {
+          "Dynamic Programming": {
+            "precision": 0.5167,
+            "recall": 0.5962,
+            "f1": 0.5536,
+            "support": 52
+          },
+          "Sliding Window": {
+            "precision": 0.625,
+            "recall": 0.6818,
+            "f1": 0.6522,
+            "support": 22
+          },
+          "Binary Search": {
+            "precision": 0.2,
+            "recall": 0.0556,
+            "f1": 0.087,
+            "support": 18
+          },
+          "Graph / BFS / DFS": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "support": 24
+          },
+          "Greedy": {
+            "precision": 0.1667,
+            "recall": 0.2667,
+            "f1": 0.2051,
+            "support": 15
+          },
+          "Hashing": {
+            "precision": 0.5882,
+            "recall": 0.4348,
+            "f1": 0.5,
+            "support": 23
+          }
+        }
+      },
+      "selected_by_val": false,
+      "test_macro_f1_bootstrap_ci": {
+        "point": 0.458,
+        "ci_low": 0.3838,
+        "ci_high": 0.5252,
+        "std": 0.0362,
+        "n_resamples": 2000,
+        "confidence": 0.95,
+        "seed": 42
+      }
+    },
+    {
+      "model": "hf_finetuned:sentence-transformers/all-MiniLM-L6-v2:inverse_freq",
+      "family": "transformer",
+      "class_weight_scheme": "inverse_freq",
+      "class_weights": {
+        "Dynamic Programming": 0.5803,
+        "Sliding Window": 2.7597,
+        "Binary Search": 1.5411,
+        "Graph / BFS / DFS": 0.8507,
+        "Greedy": 1.0455,
+        "Hashing": 0.8823
+      },
+      "device": "mps",
+      "hyperparameters": {
+        "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+        "max_length": 256,
+        "batch_size": 16,
+        "epochs": 6,
+        "learning_rate": 3e-05,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "class_weight_schemes": [
+          "unweighted",
+          "sqrt_inverse",
+          "inverse_freq"
+        ],
+        "class_weight_scheme": "inverse_freq",
+        "loss": "inverse_freq_cross_entropy",
+        "optimizer": "AdamW",
+        "grad_clip": 1.0,
+        "dynamic_padding": true
+      },
+      "best_epoch": 5,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.7536,
+          "val_loss": 1.6041,
+          "val_macro_f1": 0.2788,
+          "val_accuracy": 0.3427
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.5362,
+          "val_loss": 1.4202,
+          "val_macro_f1": 0.4247,
+          "val_accuracy": 0.4607
+        },
+        {
+          "epoch": 3,
+          "train_loss": 1.3696,
+          "val_loss": 1.3252,
+          "val_macro_f1": 0.4485,
+          "val_accuracy": 0.5
+        },
+        {
+          "epoch": 4,
+          "train_loss": 1.2502,
+          "val_loss": 1.2679,
+          "val_macro_f1": 0.5045,
+          "val_accuracy": 0.5337
+        },
+        {
+          "epoch": 5,
+          "train_loss": 1.1571,
+          "val_loss": 1.2395,
+          "val_macro_f1": 0.5079,
+          "val_accuracy": 0.5393
+        },
+        {
+          "epoch": 6,
+          "train_loss": 1.0901,
+          "val_loss": 1.2297,
+          "val_macro_f1": 0.4995,
+          "val_accuracy": 0.5281
+        }
+      ],
+      "elapsed_sec": 148.47,
+      "val_metrics": {
+        "accuracy": 0.5393,
+        "macro_precision": 0.5137,
+        "macro_recall": 0.5429,
+        "macro_f1": 0.5079,
+        "weighted_f1": 0.5241,
+        "out_of_set_count": 0,
+        "out_of_set_breakdown": {},
+        "confusion_matrix": [
+          [
+            34,
+            8,
+            4,
+            16,
+            34,
+            6
+          ],
+          [
+            2,
+            14,
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            5,
+            3,
+            6,
+            0,
+            13,
+            11
+          ],
+          [
+            2,
+            0,
+            4,
+            58,
+            2,
+            4
+          ],
+          [
+            7,
+            0,
+            4,
+            2,
+            41,
+            3
+          ],
+          [
+            5,
+            5,
+            3,
+            3,
+            12,
+            39
+          ]
+        ],
+        "confusion_matrix_sum": 356,
+        "predicted_class_counts": {
+          "Dynamic Programming": 55,
+          "Sliding Window": 30,
+          "Binary Search": 22,
+          "Graph / BFS / DFS": 79,
+          "Greedy": 105,
+          "Hashing": 65
+        },
+        "per_class": {
+          "Dynamic Programming": {
+            "precision": 0.6182,
+            "recall": 0.3333,
+            "f1": 0.4331,
+            "support": 102
+          },
+          "Sliding Window": {
+            "precision": 0.4667,
+            "recall": 0.6364,
+            "f1": 0.5385,
+            "support": 22
+          },
+          "Binary Search": {
+            "precision": 0.2727,
+            "recall": 0.1579,
+            "f1": 0.2,
+            "support": 38
+          },
+          "Graph / BFS / DFS": {
+            "precision": 0.7342,
+            "recall": 0.8286,
+            "f1": 0.7785,
+            "support": 70
+          },
+          "Greedy": {
+            "precision": 0.3905,
+            "recall": 0.7193,
+            "f1": 0.5062,
+            "support": 57
+          },
+          "Hashing": {
+            "precision": 0.6,
+            "recall": 0.5821,
+            "f1": 0.5909,
+            "support": 67
+          }
+        }
+      },
+      "test_metrics": {
+        "accuracy": 0.539,
+        "macro_precision": 0.5662,
+        "macro_recall": 0.5638,
+        "macro_f1": 0.5245,
+        "weighted_f1": 0.5471,
+        "out_of_set_count": 0,
+        "out_of_set_breakdown": {},
+        "confusion_matrix": [
+          [
+            25,
+            4,
+            5,
+            2,
+            14,
+            2
+          ],
+          [
+            1,
+            17,
+            1,
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            4,
+            6,
+            1,
+            5,
+            1
+          ],
+          [
+            2,
+            0,
+            2,
+            15,
+            3,
+            2
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            13,
+            0
+          ],
+          [
+            2,
+            2,
+            1,
+            1,
+            10,
+            7
+          ]
+        ],
+        "confusion_matrix_sum": 154,
+        "predicted_class_counts": {
+          "Dynamic Programming": 33,
+          "Sliding Window": 27,
+          "Binary Search": 15,
+          "Graph / BFS / DFS": 20,
+          "Greedy": 47,
+          "Hashing": 12
+        },
+        "per_class": {
+          "Dynamic Programming": {
+            "precision": 0.7576,
+            "recall": 0.4808,
+            "f1": 0.5882,
+            "support": 52
+          },
+          "Sliding Window": {
+            "precision": 0.6296,
+            "recall": 0.7727,
+            "f1": 0.6939,
+            "support": 22
+          },
+          "Binary Search": {
+            "precision": 0.4,
+            "recall": 0.3333,
+            "f1": 0.3636,
+            "support": 18
+          },
+          "Graph / BFS / DFS": {
+            "precision": 0.75,
+            "recall": 0.625,
+            "f1": 0.6818,
+            "support": 24
+          },
+          "Greedy": {
+            "precision": 0.2766,
+            "recall": 0.8667,
+            "f1": 0.4194,
+            "support": 15
+          },
+          "Hashing": {
+            "precision": 0.5833,
+            "recall": 0.3043,
+            "f1": 0.4,
+            "support": 23
+          }
+        }
+      },
+      "selected_by_val": false,
+      "test_macro_f1_bootstrap_ci": {
+        "point": 0.5245,
+        "ci_low": 0.4378,
+        "ci_high": 0.5977,
+        "std": 0.0413,
+        "n_resamples": 2000,
+        "confidence": 0.95,
+        "seed": 42
+      }
+    },
+    {
+      "model": "hf_finetuned:sentence-transformers/all-MiniLM-L6-v2:inverse_freq:len384",
+      "family": "transformer",
+      "class_weight_scheme": "inverse_freq",
+      "class_weights": {
+        "Dynamic Programming": 0.5803,
+        "Sliding Window": 2.7597,
+        "Binary Search": 1.5411,
+        "Graph / BFS / DFS": 0.8507,
+        "Greedy": 1.0455,
+        "Hashing": 0.8823
+      },
+      "device": "mps",
+      "hyperparameters": {
+        "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+        "max_length": 384,
+        "batch_size": 16,
+        "epochs": 6,
+        "learning_rate": 3e-05,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "class_weight_schemes": [
+          "unweighted",
+          "sqrt_inverse",
+          "inverse_freq"
+        ],
+        "class_weight_scheme": "inverse_freq",
+        "loss": "inverse_freq_cross_entropy",
+        "optimizer": "AdamW",
+        "grad_clip": 1.0,
+        "dynamic_padding": true
+      },
+      "best_epoch": 6,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.7542,
+          "val_loss": 1.6115,
+          "val_macro_f1": 0.2985,
+          "val_accuracy": 0.3567
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.5395,
+          "val_loss": 1.4303,
+          "val_macro_f1": 0.4115,
+          "val_accuracy": 0.4438
+        },
+        {
+          "epoch": 3,
+          "train_loss": 1.3686,
+          "val_loss": 1.3445,
+          "val_macro_f1": 0.4291,
+          "val_accuracy": 0.4803
+        },
+        {
+          "epoch": 4,
+          "train_loss": 1.2487,
+          "val_loss": 1.2883,
+          "val_macro_f1": 0.4804,
+          "val_accuracy": 0.5056
+        },
+        {
+          "epoch": 5,
+          "train_loss": 1.1501,
+          "val_loss": 1.2541,
+          "val_macro_f1": 0.4924,
+          "val_accuracy": 0.514
+        },
+        {
+          "epoch": 6,
+          "train_loss": 1.0908,
+          "val_loss": 1.2423,
+          "val_macro_f1": 0.4957,
+          "val_accuracy": 0.5253
+        }
+      ],
+      "elapsed_sec": 502.62,
+      "val_metrics": {
+        "accuracy": 0.5253,
+        "macro_precision": 0.5039,
+        "macro_recall": 0.5433,
+        "macro_f1": 0.4957,
+        "weighted_f1": 0.5071,
+        "out_of_set_count": 0,
+        "out_of_set_breakdown": {},
+        "confusion_matrix": [
+          [
+            30,
+            10,
+            4,
+            16,
+            32,
+            10
+          ],
+          [
+            1,
+            16,
+            1,
+            0,
+            2,
+            2
+          ],
+          [
+            3,
+            2,
+            6,
+            1,
+            13,
+            13
+          ],
+          [
+            3,
+            0,
+            3,
+            57,
+            3,
+            4
+          ],
+          [
+            5,
+            1,
+            7,
+            3,
+            39,
+            2
+          ],
+          [
+            2,
+            7,
+            3,
+            4,
+            12,
+            39
+          ]
+        ],
+        "confusion_matrix_sum": 356,
+        "predicted_class_counts": {
+          "Dynamic Programming": 44,
+          "Sliding Window": 36,
+          "Binary Search": 24,
+          "Graph / BFS / DFS": 81,
+          "Greedy": 101,
+          "Hashing": 70
+        },
+        "per_class": {
+          "Dynamic Programming": {
+            "precision": 0.6818,
+            "recall": 0.2941,
+            "f1": 0.411,
+            "support": 102
+          },
+          "Sliding Window": {
+            "precision": 0.4444,
+            "recall": 0.7273,
+            "f1": 0.5517,
+            "support": 22
+          },
+          "Binary Search": {
+            "precision": 0.25,
+            "recall": 0.1579,
+            "f1": 0.1935,
+            "support": 38
+          },
+          "Graph / BFS / DFS": {
+            "precision": 0.7037,
+            "recall": 0.8143,
+            "f1": 0.755,
+            "support": 70
+          },
+          "Greedy": {
+            "precision": 0.3861,
+            "recall": 0.6842,
+            "f1": 0.4937,
+            "support": 57
+          },
+          "Hashing": {
+            "precision": 0.5571,
+            "recall": 0.5821,
+            "f1": 0.5693,
+            "support": 67
+          }
+        }
+      },
+      "test_metrics": {
+        "accuracy": 0.5325,
+        "macro_precision": 0.5419,
+        "macro_recall": 0.5576,
+        "macro_f1": 0.5162,
+        "weighted_f1": 0.5339,
+        "out_of_set_count": 0,
+        "out_of_set_breakdown": {},
+        "confusion_matrix": [
+          [
+            22,
+            7,
+            4,
+            2,
+            15,
+            2
+          ],
+          [
+            2,
+            19,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            4,
+            4,
+            3,
+            5,
+            1
+          ],
+          [
+            2,
+            0,
+            2,
+            15,
+            3,
+            2
+          ],
+          [
+            1,
+            1,
+            2,
+            0,
+            11,
+            0
+          ],
+          [
+            2,
+            3,
+            1,
+            1,
+            5,
+            11
+          ]
+        ],
+        "confusion_matrix_sum": 154,
+        "predicted_class_counts": {
+          "Dynamic Programming": 30,
+          "Sliding Window": 34,
+          "Binary Search": 13,
+          "Graph / BFS / DFS": 22,
+          "Greedy": 39,
+          "Hashing": 16
+        },
+        "per_class": {
+          "Dynamic Programming": {
+            "precision": 0.7333,
+            "recall": 0.4231,
+            "f1": 0.5366,
+            "support": 52
+          },
+          "Sliding Window": {
+            "precision": 0.5588,
+            "recall": 0.8636,
+            "f1": 0.6786,
+            "support": 22
+          },
+          "Binary Search": {
+            "precision": 0.3077,
+            "recall": 0.2222,
+            "f1": 0.2581,
+            "support": 18
+          },
+          "Graph / BFS / DFS": {
+            "precision": 0.6818,
+            "recall": 0.625,
+            "f1": 0.6522,
+            "support": 24
+          },
+          "Greedy": {
+            "precision": 0.2821,
+            "recall": 0.7333,
+            "f1": 0.4074,
+            "support": 15
+          },
+          "Hashing": {
+            "precision": 0.6875,
+            "recall": 0.4783,
+            "f1": 0.5641,
+            "support": 23
+          }
+        }
+      },
+      "selected_by_val": false,
+      "test_macro_f1_bootstrap_ci": {
+        "point": 0.5162,
+        "ci_low": 0.432,
+        "ci_high": 0.5852,
+        "std": 0.0401,
+        "n_resamples": 2000,
+        "confidence": 0.95,
+        "seed": 42
+      }
+    }
+  ],
+  "pairwise_bootstrap_comparisons": [
+    {
+      "label": "tfidf_vs_rules",
+      "model_a": "tfidf_logistic_regression",
+      "model_b": "rule_based_keyword_classifier",
+      "macro_f1_a": 0.4891,
+      "macro_f1_b": 0.289,
+      "diff": 0.2002,
+      "ci_low": 0.1099,
+      "ci_high": 0.281,
+      "p_a_gt_b": 1.0,
+      "two_sided_p_approx": 0.0,
+      "statistically_significant_95": true,
+      "n_resamples": 2000,
+      "confidence": 0.95,
+      "seed": 42
+    },
+    {
+      "label": "best_val_minilm_vs_tfidf",
+      "model_a": "hf_finetuned:sentence-transformers/all-MiniLM-L6-v2:inverse_freq",
+      "model_b": "tfidf_logistic_regression",
+      "macro_f1_a": 0.5245,
+      "macro_f1_b": 0.4891,
+      "diff": 0.0353,
+      "ci_low": -0.0523,
+      "ci_high": 0.1249,
+      "p_a_gt_b": 0.79,
+      "two_sided_p_approx": 0.42,
+      "statistically_significant_95": false,
+      "n_resamples": 2000,
+      "confidence": 0.95,
+      "seed": 42
+    },
+    {
+      "label": "best_val_minilm_vs_rules",
+      "model_a": "hf_finetuned:sentence-transformers/all-MiniLM-L6-v2:inverse_freq",
+      "model_b": "rule_based_keyword_classifier",
+      "macro_f1_a": 0.5245,
+      "macro_f1_b": 0.289,
+      "diff": 0.2355,
+      "ci_low": 0.1386,
+      "ci_high": 0.3254,
+      "p_a_gt_b": 1.0,
+      "two_sided_p_approx": 0.0,
+      "statistically_significant_95": true,
+      "n_resamples": 2000,
+      "confidence": 0.95,
+      "seed": 42
+    },
+    {
+      "label": "inverse_freq_minilm_vs_tfidf",
+      "model_a": "hf_finetuned:sentence-transformers/all-MiniLM-L6-v2:inverse_freq",
+      "model_b": "tfidf_logistic_regression",
+      "macro_f1_a": 0.5245,
+      "macro_f1_b": 0.4891,
+      "diff": 0.0353,
+      "ci_low": -0.0523,
+      "ci_high": 0.1249,
+      "p_a_gt_b": 0.79,
+      "two_sided_p_approx": 0.42,
+      "statistically_significant_95": false,
+      "n_resamples": 2000,
+      "confidence": 0.95,
+      "seed": 42
+    },
+    {
+      "label": "inverse_freq_minilm_vs_rules",
+      "model_a": "hf_finetuned:sentence-transformers/all-MiniLM-L6-v2:inverse_freq",
+      "model_b": "rule_based_keyword_classifier",
+      "macro_f1_a": 0.5245,
+      "macro_f1_b": 0.289,
+      "diff": 0.2355,
+      "ci_low": 0.1386,
+      "ci_high": 0.3254,
+      "p_a_gt_b": 1.0,
+      "two_sided_p_approx": 0.0,
+      "statistically_significant_95": true,
+      "n_resamples": 2000,
+      "confidence": 0.95,
+      "seed": 42
+    },
+    {
+      "label": "unweighted_vs_inverse_freq",
+      "model_a": "hf_finetuned:sentence-transformers/all-MiniLM-L6-v2:unweighted",
+      "model_b": "hf_finetuned:sentence-transformers/all-MiniLM-L6-v2:inverse_freq",
+      "macro_f1_a": 0.3003,
+      "macro_f1_b": 0.5245,
+      "diff": -0.2242,
+      "ci_low": -0.2967,
+      "ci_high": -0.143,
+      "p_a_gt_b": 0.0,
+      "two_sided_p_approx": 0.0,
+      "statistically_significant_95": true,
+      "n_resamples": 2000,
+      "confidence": 0.95,
+      "seed": 42
+    },
+    {
+      "label": "sqrt_inverse_vs_inverse_freq",
+      "model_a": "hf_finetuned:sentence-transformers/all-MiniLM-L6-v2:sqrt_inverse",
+      "model_b": "hf_finetuned:sentence-transformers/all-MiniLM-L6-v2:inverse_freq",
+      "macro_f1_a": 0.458,
+      "macro_f1_b": 0.5245,
+      "diff": -0.0665,
+      "ci_low": -0.1338,
+      "ci_high": 0.0026,
+      "p_a_gt_b": 0.031,
+      "two_sided_p_approx": 0.062,
+      "statistically_significant_95": false,
+      "n_resamples": 2000,
+      "confidence": 0.95,
+      "seed": 42
+    }
+  ],
+  "multilabel_10class": {
+    "task": "10_class_multilabel_supplemental",
+    "model": "tfidf_ovr_logistic_regression",
+    "classes": [
+      "Dynamic Programming",
+      "Sliding Window",
+      "Binary Search",
+      "Graph / BFS / DFS",
+      "Greedy",
+      "Hashing",
+      "Recursion / Backtracking",
+      "Two Pointers",
+      "Stack / Queue",
+      "Linked List"
+    ],
+    "train_size": 1612,
+    "val_size": 404,
+    "test_size": 162,
+    "best_hyperparameters": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "max_features": 10000,
+      "C": 4.0,
+      "class_weight": "balanced",
+      "decision_threshold": 0.4
+    },
+    "tuning_history": [
+      {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 10000,
+        "C": 1.0,
+        "class_weight": "balanced",
+        "best_threshold": 0.5,
+        "val_micro_f1": 0.5649,
+        "val_macro_f1": 0.5585
+      },
+      {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 10000,
+        "C": 2.0,
+        "class_weight": "balanced",
+        "best_threshold": 0.45,
+        "val_micro_f1": 0.5695,
+        "val_macro_f1": 0.5684
+      },
+      {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 10000,
+        "C": 4.0,
+        "class_weight": "balanced",
+        "best_threshold": 0.4,
+        "val_micro_f1": 0.5757,
+        "val_macro_f1": 0.574
+      },
+      {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 10000,
+        "C": 2.0,
+        "class_weight": null,
+        "best_threshold": 0.25,
+        "val_micro_f1": 0.5581,
+        "val_macro_f1": 0.4705
+      },
+      {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 10000,
+        "C": 4.0,
+        "class_weight": null,
+        "best_threshold": 0.25,
+        "val_micro_f1": 0.5635,
+        "val_macro_f1": 0.4974
+      }
+    ],
+    "elapsed_sec": 2.82,
+    "val_metrics": {
+      "micro_f1": 0.5757,
+      "macro_f1_all_10": 0.574,
+      "macro_f1_present_classes": 0.574,
+      "present_classes_count": 10,
+      "samples_f1": 0.5849,
+      "hamming_loss": 0.1416,
+      "subset_accuracy": 0.25,
+      "per_class": {
+        "Dynamic Programming": {
+          "precision": 0.4803,
+          "recall": 0.7157,
+          "f1": 0.5748,
+          "support": 102
+        },
+        "Sliding Window": {
+          "precision": 0.4286,
+          "recall": 0.48,
+          "f1": 0.4528,
+          "support": 25
+        },
+        "Binary Search": {
+          "precision": 0.314,
+          "recall": 0.54,
+          "f1": 0.3971,
+          "support": 50
+        },
+        "Graph / BFS / DFS": {
+          "precision": 0.8202,
+          "recall": 0.8902,
+          "f1": 0.8538,
+          "support": 82
+        },
+        "Greedy": {
+          "precision": 0.4912,
+          "recall": 0.7179,
+          "f1": 0.5833,
+          "support": 78
+        },
+        "Hashing": {
+          "precision": 0.5057,
+          "recall": 0.8148,
+          "f1": 0.6241,
+          "support": 108
+        },
+        "Recursion / Backtracking": {
+          "precision": 0.4359,
+          "recall": 0.5862,
+          "f1": 0.5,
+          "support": 29
+        },
+        "Two Pointers": {
+          "precision": 0.3148,
+          "recall": 0.3778,
+          "f1": 0.3434,
+          "support": 45
+        },
+        "Stack / Queue": {
+          "precision": 0.3846,
+          "recall": 0.4412,
+          "f1": 0.411,
+          "support": 34
+        },
+        "Linked List": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        }
+      }
+    },
+    "test_metrics": {
+      "micro_f1": 0.5506,
+      "macro_f1_all_10": 0.4266,
+      "macro_f1_present_classes": 0.474,
+      "present_classes_count": 9,
+      "samples_f1": 0.5486,
+      "hamming_loss": 0.1481,
+      "subset_accuracy": 0.2099,
+      "per_class": {
+        "Dynamic Programming": {
+          "precision": 0.5672,
+          "recall": 0.7308,
+          "f1": 0.6387,
+          "support": 52
+        },
+        "Sliding Window": {
+          "precision": 0.625,
+          "recall": 0.6818,
+          "f1": 0.6522,
+          "support": 22
+        },
+        "Binary Search": {
+          "precision": 0.3158,
+          "recall": 0.48,
+          "f1": 0.381,
+          "support": 25
+        },
+        "Graph / BFS / DFS": {
+          "precision": 0.7692,
+          "recall": 0.7407,
+          "f1": 0.7547,
+          "support": 27
+        },
+        "Greedy": {
+          "precision": 0.2931,
+          "recall": 0.6538,
+          "f1": 0.4048,
+          "support": 26
+        },
+        "Hashing": {
+          "precision": 0.5132,
+          "recall": 0.7647,
+          "f1": 0.6142,
+          "support": 51
+        },
+        "Recursion / Backtracking": {
+          "precision": 0.25,
+          "recall": 0.3333,
+          "f1": 0.2857,
+          "support": 6
+        },
+        "Two Pointers": {
+          "precision": 0.3333,
+          "recall": 0.375,
+          "f1": 0.3529,
+          "support": 8
+        },
+        "Stack / Queue": {
+          "precision": 0.125,
+          "recall": 0.3333,
+          "f1": 0.1818,
+          "support": 3
+        },
+        "Linked List": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      }
+    },
+    "note": "Evaluated across ALL 10 AlgoLens patterns allowing multiple tags per problem. NOT directly comparable to the 6-class single-label benchmark; Linked List has 0 test support so both macro_f1_all_10 (0 for absent class) and macro_f1_present_classes (9 classes) are reported."
+  }
+}

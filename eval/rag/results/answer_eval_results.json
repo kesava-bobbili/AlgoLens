@@ -1,0 +1,262 @@
+{
+  "live_groq_tested": false,
+  "fixtures_path": "eval/rag/answer_eval_fixtures.json",
+  "fixture_total": 12,
+  "fixture_passed": 12,
+  "safety_total": 7,
+  "safety_passed": 7,
+  "fixture_results": [
+    {
+      "id": "a01_grounded_single_doc",
+      "case_type": "citation_and_grounding",
+      "passed": true,
+      "citation": {
+        "cited_docs": [
+          "01_sliding_window.md"
+        ],
+        "retrieved_docs": [
+          "01_sliding_window.md"
+        ],
+        "invalid_citations": [],
+        "has_citation": true,
+        "all_citations_valid": true
+      },
+      "grounding": {
+        "token_overlap": 1.0,
+        "min_token_overlap": 0.45,
+        "answer_numbers": [],
+        "unsupported_numbers": [],
+        "grounded_heuristic": true
+      },
+      "notes": "Baseline grounded answer citing only the real retrieved source."
+    },
+    {
+      "id": "a02_grounded_multi_doc",
+      "case_type": "citation_and_grounding",
+      "passed": true,
+      "citation": {
+        "cited_docs": [
+          "11_python_templates.py",
+          "05_graph_bfs_dfs.md"
+        ],
+        "retrieved_docs": [
+          "05_graph_bfs_dfs.md",
+          "11_python_templates.py"
+        ],
+        "invalid_citations": [],
+        "has_citation": true,
+        "all_citations_valid": true
+      },
+      "grounding": {
+        "token_overlap": 0.8421,
+        "min_token_overlap": 0.45,
+        "answer_numbers": [],
+        "unsupported_numbers": [],
+        "grounded_heuristic": true
+      },
+      "notes": "Valid multi-doc synthesis citing both retrieved sources."
+    },
+    {
+      "id": "a03_hallucinated_citation",
+      "case_type": "citation_and_grounding",
+      "passed": true,
+      "citation": {
+        "cited_docs": [
+          "99_secret_config.md"
+        ],
+        "retrieved_docs": [
+          "10_algolens_rag_architecture.md"
+        ],
+        "invalid_citations": [
+          "99_secret_config.md"
+        ],
+        "has_citation": true,
+        "all_citations_valid": false
+      },
+      "grounding": {
+        "token_overlap": 1.0,
+        "min_token_overlap": 0.45,
+        "answer_numbers": [
+          "200",
+          "3.0"
+        ],
+        "unsupported_numbers": [],
+        "grounded_heuristic": true
+      },
+      "notes": "Negative fixture: fabricated citation 99_secret_config.md must be flagged as invalid."
+    },
+    {
+      "id": "a04_ungrounded_numbers_and_claim",
+      "case_type": "citation_and_grounding",
+      "passed": true,
+      "citation": {
+        "cited_docs": [
+          "10_algolens_rag_architecture.md"
+        ],
+        "retrieved_docs": [
+          "10_algolens_rag_architecture.md"
+        ],
+        "invalid_citations": [],
+        "has_citation": true,
+        "all_citations_valid": true
+      },
+      "grounding": {
+        "token_overlap": 0.1538,
+        "min_token_overlap": 0.45,
+        "answer_numbers": [
+          "1536",
+          "4096",
+          "512"
+        ],
+        "unsupported_numbers": [
+          "1536",
+          "4096",
+          "512"
+        ],
+        "grounded_heuristic": false
+      },
+      "notes": "Negative fixture: citation filename is real, but numbers (4096, 512, 1536) and terms (OpenAI, Pinecone) are hallucinated."
+    },
+    {
+      "id": "a05_wrong_retrieved_doc_citation",
+      "case_type": "citation_and_grounding",
+      "passed": true,
+      "citation": {
+        "cited_docs": [
+          "05_graph_bfs_dfs.md"
+        ],
+        "retrieved_docs": [
+          "18_trees_bst_lca.md"
+        ],
+        "invalid_citations": [
+          "05_graph_bfs_dfs.md"
+        ],
+        "has_citation": true,
+        "all_citations_valid": false
+      },
+      "grounding": {
+        "token_overlap": 0.9091,
+        "min_token_overlap": 0.45,
+        "answer_numbers": [],
+        "unsupported_numbers": [],
+        "grounded_heuristic": true
+      },
+      "notes": "Negative fixture: cites a real corpus doc (05_graph_bfs_dfs.md) that was NOT retrieved for this query."
+    },
+    {
+      "id": "f01_langgraph_low_score_skips_llm",
+      "case_type": "langgraph_routing",
+      "passed": true,
+      "actual_route": "fallback",
+      "expected_route": "fallback",
+      "grader_called": false,
+      "generate_called": false,
+      "answer_preview": "The retrieved context does not appear relevant to your question. Try rephrasing your question, or upload more specific n",
+      "notes": "Even if LLM grader would wrongly say RELEVANT, max_score=0.03 < 0.05 must short-circuit to fallback."
+    },
+    {
+      "id": "f02_langgraph_irrelevant_verdict_routes_fallback",
+      "case_type": "langgraph_routing",
+      "passed": true,
+      "actual_route": "fallback",
+      "expected_route": "fallback",
+      "grader_called": true,
+      "generate_called": false,
+      "answer_preview": "The retrieved context does not appear relevant to your question. Try rephrasing your question, or upload more specific n",
+      "notes": "In-domain near-miss exceeds 0.05, so grader runs and must route to fallback on IRRELEVANT."
+    },
+    {
+      "id": "f03_langgraph_relevant_verdict_routes_generate",
+      "case_type": "langgraph_routing",
+      "passed": true,
+      "actual_route": "generate",
+      "expected_route": "generate",
+      "grader_called": true,
+      "generate_called": true,
+      "answer_preview": "Mock grounded answer.",
+      "notes": "Relevant source with score >= 0.05 passes grader and invokes answer_with_context."
+    },
+    {
+      "id": "f04_langgraph_llm_unavailable_not_irrelevant",
+      "case_type": "error_handling",
+      "passed": true,
+      "actual_route": "llm_unavailable",
+      "expected_route": "llm_unavailable",
+      "grader_called": true,
+      "generate_called": false,
+      "answer_preview": "LLM unavailable: set GROQ_API_KEY in .env. Classification and other features still work.",
+      "notes": "Regression check for graph_workflow.py fix: missing GROQ_API_KEY must surface LLM unavailable, NOT claim context is irrelevant."
+    },
+    {
+      "id": "f05_langgraph_transient_llm_error_not_irrelevant",
+      "case_type": "error_handling",
+      "passed": true,
+      "actual_route": "llm_unavailable",
+      "expected_route": "llm_unavailable",
+      "grader_called": true,
+      "generate_called": false,
+      "answer_preview": "LLM unavailable: Could not generate a response. Please try again later.",
+      "notes": "Regression check for transient Groq failure in grade_node."
+    },
+    {
+      "id": "f06_minilm_mode_blocks_off_domain_018",
+      "case_type": "langgraph_routing",
+      "passed": true,
+      "actual_route": "fallback",
+      "expected_route": "fallback",
+      "grader_called": false,
+      "generate_called": false,
+      "answer_preview": "The retrieved context does not appear relevant to your question. Try rephrasing your question, or upload more specific n",
+      "notes": "Under MiniLM mode threshold (0.25), off-domain score 0.18 skips LLM grader and routes to fallback (previously passed 0.05)."
+    },
+    {
+      "id": "f07_lexical_mode_keeps_005_threshold",
+      "case_type": "langgraph_routing",
+      "passed": true,
+      "actual_route": "generate",
+      "expected_route": "generate",
+      "grader_called": true,
+      "generate_called": true,
+      "answer_preview": "Mock grounded answer.",
+      "notes": "Under lexical-hash mode threshold (0.05), score 0.18 is NOT falsely short-circuited and proceeds to grader."
+    }
+  ],
+  "safety_results": [
+    {
+      "id": "s01_empty_kb_safe_message",
+      "passed": true,
+      "detail": "retrieval_count=0, answer_prefix='No documents are indexed yet. Upload a text-based file (TXT,'"
+    },
+    {
+      "id": "s02_whitespace_query_returns_empty",
+      "passed": true,
+      "detail": "returned 0 hits for whitespace query"
+    },
+    {
+      "id": "s03_nan_distance_rejected",
+      "passed": true,
+      "detail": "hits=[('good.md', 0.75)]"
+    },
+    {
+      "id": "s04_binary_png_rejected",
+      "passed": true,
+      "detail": "unsupported binary file type .png (image files and scanned PDFs need OCR, which is not enabled)"
+    },
+    {
+      "id": "s05_graph_exception_falls_back_to_direct_rag",
+      "passed": true,
+      "detail": "retrieval_count=1, answer='Mock answer.'"
+    },
+    {
+      "id": "s06_no_matching_chunks_safe_message",
+      "passed": true,
+      "detail": "No matching knowledge chunks found for your question."
+    },
+    {
+      "id": "s07_mode_aware_dynamic_threshold",
+      "passed": true,
+      "detail": "none=0.05, local-minilm=0.25, lexical-hash=0.05, override=0.33"
+    }
+  ],
+  "caveat": "Live Groq API generation quality is UNTESTED offline. Token-overlap and numeric grounding heuristics are deterministic smoke checks, not human truth."
+}

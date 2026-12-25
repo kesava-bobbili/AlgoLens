@@ -1,0 +1,258 @@
+[
+  {
+    "id": "h_a01",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "How do you maintain a fixed-length rolling average over an array without summing all k items at every index?",
+    "relevant_docs": ["01_sliding_window.md"],
+    "expected_answer_criteria": "Use a fixed-size sliding window, adding nums[right] and subtracting nums[right - k] in O(1) per step."
+  },
+  {
+    "id": "h_a02",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "What preprocessing lets opposite-end indices eliminate nested loops when searching for unique triplets summing to zero?",
+    "relevant_docs": ["02_two_pointers.md"],
+    "expected_answer_criteria": "Sort the array first (O(n log n)), fix one element, converge left/right pointers, and skip duplicate matches."
+  },
+  {
+    "id": "h_a03",
+    "query_type": "direct_lookup",
+    "answerable": true,
+    "question": "What initial values represent unreachable DP states for minimization versus maximization problems?",
+    "relevant_docs": ["03_dynamic_programming.md"],
+    "expected_answer_criteria": "float('inf') for minimization and -inf for maximization."
+  },
+  {
+    "id": "h_a04",
+    "query_type": "direct_lookup",
+    "answerable": true,
+    "question": "When using lower-bound binary search with while left < right, how do you update right and left?",
+    "relevant_docs": ["04_binary_search.md"],
+    "expected_answer_criteria": "If feasible(mid) is True set right = mid; otherwise set left = mid + 1; loop exits with left == right."
+  },
+  {
+    "id": "h_a05",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "How can you start flooding outward from every rotten cell on a grid simultaneously in minimum turns?",
+    "relevant_docs": ["05_graph_bfs_dfs.md"],
+    "expected_answer_criteria": "Multi-source BFS initialized with all starting cells in the FIFO queue simultaneously."
+  },
+  {
+    "id": "h_a06",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "How do you avoid losing span width information when popping bars during a histogram rectangle scan?",
+    "relevant_docs": ["06_monotonic_stack.md"],
+    "expected_answer_criteria": "Store indices rather than raw bar heights in the increasing monotonic stack."
+  },
+  {
+    "id": "h_a07",
+    "query_type": "direct_lookup",
+    "answerable": true,
+    "question": "What are the worst-case time complexities of generating all subsets and all permutations via backtracking?",
+    "relevant_docs": ["07_backtracking.md"],
+    "expected_answer_criteria": "O(n * 2^n) for subsets and O(n * n!) for permutations, with O(n) recursion stack space."
+  },
+  {
+    "id": "h_a08",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "What formal proof technique typically justifies that making locally optimal choices never hurts the global outcome?",
+    "relevant_docs": ["08_greedy_intervals.md"],
+    "expected_answer_criteria": "An exchange argument showing any optimal solution can swap in the greedy pick without becoming worse."
+  },
+  {
+    "id": "h_a09",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "What two canonical keys can group words that contain identical character counts into the same bucket?",
+    "relevant_docs": ["09_hashing_prefix_sum.md"],
+    "expected_answer_criteria": "A sorted string O(L log L) or a 26-letter frequency tuple O(L)."
+  },
+  {
+    "id": "h_a10",
+    "query_type": "architecture",
+    "answerable": true,
+    "question": "Which service function rejects casual greetings like hello before running AlgoLens's keyword classifier?",
+    "relevant_docs": ["10_algolens_rag_architecture.md"],
+    "expected_answer_criteria": "_is_non_problem() in analyze_service.py."
+  },
+  {
+    "id": "h_a11",
+    "query_type": "difficult_terminology",
+    "answerable": true,
+    "question": "Why should heapq tuples include a monotonic sequence counter when payloads are dicts or tree nodes?",
+    "relevant_docs": ["13_heaps_priority_queues.md"],
+    "expected_answer_criteria": "On priority ties Python compares the next tuple element; a counter prevents comparison TypeError on uncomparable payloads."
+  },
+  {
+    "id": "h_a12",
+    "query_type": "direct_lookup",
+    "answerable": true,
+    "question": "How does a trie handle wildcard dot characters during dictionary search?",
+    "relevant_docs": ["14_tries_prefix_trees.md"],
+    "expected_answer_criteria": "Branch across all children when encountering '.' and match exact edges for literal characters."
+  },
+  {
+    "id": "h_a13",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "How can you handle graph edge removals using a structure that only supports merging sets?",
+    "relevant_docs": ["15_union_find_mst.md"],
+    "expected_answer_criteria": "Process deletion queries offline in reverse order as edge insertions in Disjoint Set Union."
+  },
+  {
+    "id": "h_a14",
+    "query_type": "difficult_terminology",
+    "answerable": true,
+    "question": "Which sorting algorithm powers Python's built-in sorted() and why does it stay stable and linear on nearly sorted data?",
+    "relevant_docs": ["17_sorting_algorithms.md"],
+    "expected_answer_criteria": "Timsort, a hybrid merge and insertion sort that exploits pre-sorted runs."
+  },
+  {
+    "id": "h_a15",
+    "query_type": "multi_doc",
+    "answerable": true,
+    "question": "How do cache-aside reads differ from write-through writes, and what Redis failure occurs when many keys expire together?",
+    "relevant_docs": ["21_system_design_patterns.json", "22_distributed_caching_and_queues.pdf"],
+    "expected_answer_criteria": "Cache-aside populates on miss whereas write-through writes synchronously to cache and DB; simultaneous expiry is cache avalanche mitigated by TTL jitter."
+  },
+  {
+    "id": "h_a16",
+    "query_type": "direct_lookup",
+    "answerable": true,
+    "question": "What is a covering index and how does it avoid extra table-page reads?",
+    "relevant_docs": ["20_sql_indexing_notes.txt"],
+    "expected_answer_criteria": "A covering index includes all columns referenced by SELECT, WHERE, and ORDER BY so the database executes an Index-Only Scan without fetching heap/table pages."
+  },
+  {
+    "id": "h_u01",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "What major battles ended the Thirty Years War before the Peace of Westphalia in 1648?",
+    "relevant_docs": [],
+    "expected_answer_criteria": "Off-domain history; should be rejected or routed to fallback."
+  },
+  {
+    "id": "h_u02",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "How do diminished seventh chords resolve in classical four-part voice leading?",
+    "relevant_docs": [],
+    "expected_answer_criteria": "Off-domain music theory; should be rejected or routed to fallback."
+  },
+  {
+    "id": "h_u03",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "Why does the Maillard reaction accelerate browning when baking soda raises dough alkalinity?",
+    "relevant_docs": [],
+    "expected_answer_criteria": "Off-domain food chemistry; should be rejected or routed to fallback."
+  },
+  {
+    "id": "h_u04",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "What is the offside trap rule regarding a defender standing behind the goalkeeper in association football?",
+    "relevant_docs": [],
+    "expected_answer_criteria": "Off-domain sports rules; should be rejected or routed to fallback."
+  },
+  {
+    "id": "h_u05",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "How does warfarin inhibit vitamin K epoxide reductase to reduce blood coagulation?",
+    "relevant_docs": [],
+    "expected_answer_criteria": "Off-domain pharmacology; should be rejected or routed to fallback."
+  },
+  {
+    "id": "h_u06",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "What tectonic forces created the East African Rift Valley and Lake Tanganyika?",
+    "relevant_docs": [],
+    "expected_answer_criteria": "Off-domain geology; should be rejected or routed to fallback."
+  },
+  {
+    "id": "h_u07",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "How does the doctrine of promissory estoppel replace consideration in common law contract disputes?",
+    "relevant_docs": [],
+    "expected_answer_criteria": "Off-domain law; should be rejected or routed to fallback."
+  },
+  {
+    "id": "h_u08",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "How do pulsar timing arrays detect nanohertz gravitational waves from binary supermassive black holes?",
+    "relevant_docs": [],
+    "expected_answer_criteria": "Off-domain astrophysics; should be rejected or routed to fallback."
+  },
+  {
+    "id": "h_u09",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "How does Paxos Phase 1a Prepare and Phase 2a Accept prevent split-brain proposals across acceptors?",
+    "relevant_docs": [],
+    "expected_answer_criteria": "In-domain distributed consensus near-miss not in corpus."
+  },
+  {
+    "id": "h_u10",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "How does FlashAttention fuse softmax tiling into GPU SRAM to reduce HBM memory reads during attention?",
+    "relevant_docs": [],
+    "expected_answer_criteria": "In-domain ML systems near-miss not in corpus."
+  },
+  {
+    "id": "h_u11",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "How does TCP CUBIC compute its cubic congestion window growth function after a packet loss event?",
+    "relevant_docs": [],
+    "expected_answer_criteria": "In-domain networking near-miss not in corpus."
+  },
+  {
+    "id": "h_u12",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "How does Git's three-way merge algorithm handle rename detection and recursive virtual base commits?",
+    "relevant_docs": [],
+    "expected_answer_criteria": "In-domain developer tooling near-miss not in corpus."
+  },
+  {
+    "id": "h_u13",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "How does WebAssembly validate linear memory bounds and host imports before executing untrusted bytecode?",
+    "relevant_docs": [],
+    "expected_answer_criteria": "In-domain runtime/security near-miss not in corpus."
+  },
+  {
+    "id": "h_u14",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "What bias-correction constant alpha_m does HyperLogLog use in its harmonic mean cardinality estimator?",
+    "relevant_docs": [],
+    "expected_answer_criteria": "In-domain near-miss (HyperLogLog is only named in passing in corpus PDF, never given its estimator formula)."
+  },
+  {
+    "id": "h_u15",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "What is the exact expected write amplification difference between tiered and leveled compaction in RocksDB?",
+    "relevant_docs": [],
+    "expected_answer_criteria": "In-domain near-miss (LSM compaction is mentioned generically, never RocksDB tiered vs leveled write amplification)."
+  },
+  {
+    "id": "h_u16",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "How does elliptic-curve Diffie-Hellman (ECDH) derive a shared secret over Curve25519 without exposing private scalars?",
+    "relevant_docs": [],
+    "expected_answer_criteria": "In-domain cryptography near-miss not in corpus."
+  }
+]

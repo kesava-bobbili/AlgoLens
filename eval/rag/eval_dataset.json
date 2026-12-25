@@ -1,0 +1,618 @@
+[
+  {
+    "id": "q01",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "When is expanding and shrinking two indices across a contiguous subarray guaranteed to fail because adding elements stops moving the sum monotonically?",
+    "relevant_docs": ["01_sliding_window.md"],
+    "expected_answer_criteria": "Negative numbers break monotonicity for sum-threshold sliding window problems; use prefix sum plus hash map or monotonic deque."
+  },
+  {
+    "id": "q02",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "How do you avoid off-by-one mistakes when computing how many items are currently inside an inclusive range?",
+    "relevant_docs": ["01_sliding_window.md"],
+    "expected_answer_criteria": "Inclusive window length equals right - left + 1 rather than right - left."
+  },
+  {
+    "id": "q03",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "Why does scanning each item at most twice with moving boundaries stay linear overall?",
+    "relevant_docs": ["01_sliding_window.md"],
+    "expected_answer_criteria": "Each element is visited at most once by right and once by left, yielding amortized O(n) time."
+  },
+  {
+    "id": "q04",
+    "query_type": "direct_lookup",
+    "answerable": true,
+    "question": "In minimum window substring, when should you decrement matched?",
+    "relevant_docs": ["01_sliding_window.md"],
+    "expected_answer_criteria": "Only when a required character count drops strictly below its target frequency."
+  },
+  {
+    "id": "q05",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "Which technique uses a slow runner and a fast runner moving at double speed to locate loops inside linked nodes?",
+    "relevant_docs": ["02_two_pointers.md"],
+    "expected_answer_criteria": "Floyd's fast and slow pointers (tortoise and hare), advancing slow by 1 and fast by 2."
+  },
+  {
+    "id": "q06",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "How can you compact an array in place to move zeroes or eliminate duplicates without allocating another array?",
+    "relevant_docs": ["02_two_pointers.md"],
+    "expected_answer_criteria": "Same-direction read/write pointers with O(1) extra space."
+  },
+  {
+    "id": "q07",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "What precondition must hold before narrowing left and right inward by comparing their combined total against a target?",
+    "relevant_docs": ["02_two_pointers.md"],
+    "expected_answer_criteria": "Input must be sorted; unsorted Two Sum should use a hash map instead."
+  },
+  {
+    "id": "q08",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "What are the downsides of recursive caching for very deep subproblem chains in Python?",
+    "relevant_docs": ["03_dynamic_programming.md"],
+    "expected_answer_criteria": "Top-down memoization risks Python recursion-limit overhead for deep chains (n > 1000); bottom-up tabulation avoids call-stack overhead."
+  },
+  {
+    "id": "q09",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "In space-compressed knapsack, why do you loop capacity backwards for single-use items but forwards when reuse is allowed?",
+    "relevant_docs": ["03_dynamic_programming.md"],
+    "expected_answer_criteria": "Reverse iteration ensures each item is used at most once (0/1 knapsack); forward iteration allows unlimited reuse (unbounded knapsack / coin change)."
+  },
+  {
+    "id": "q10",
+    "query_type": "direct_lookup",
+    "answerable": true,
+    "question": "How do you achieve O(n log n) time complexity for Longest Increasing Subsequence (LIS)?",
+    "relevant_docs": ["03_dynamic_programming.md"],
+    "expected_answer_criteria": "Patience sorting with binary search (bisect_left)."
+  },
+  {
+    "id": "q11",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "Which two mathematical properties signal that overlapping recursive calls should be converted into dynamic programming?",
+    "relevant_docs": ["03_dynamic_programming.md"],
+    "expected_answer_criteria": "Optimal substructure and overlapping subproblems."
+  },
+  {
+    "id": "q12",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "Can you halve the search space when the input is not explicitly sorted, such as minimizing ship capacity or eating speed?",
+    "relevant_docs": ["04_binary_search.md"],
+    "expected_answer_criteria": "Yes, whenever feasibility is monotonic; search on the answer space in O(n log R) time."
+  },
+  {
+    "id": "q13",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "What happens to logarithmic runtime in a rotated sorted list full of duplicate numbers when both ends equal the midpoint?",
+    "relevant_docs": ["04_binary_search.md"],
+    "expected_answer_criteria": "Shrink both ends (left += 1, right -= 1), degrading worst-case complexity to O(n)."
+  },
+  {
+    "id": "q14",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "Why can choosing a floor midpoint hang forever inside certain boundary loops?",
+    "relevant_docs": ["04_binary_search.md"],
+    "expected_answer_criteria": "Setting left = mid with a floor midpoint causes infinite loops; use mid = left + (right - left + 1) // 2 for upper-bound loops."
+  },
+  {
+    "id": "q15",
+    "query_type": "direct_lookup",
+    "answerable": true,
+    "question": "What overflow-safe midpoint formula is used in exact target binary search?",
+    "relevant_docs": ["04_binary_search.md"],
+    "expected_answer_criteria": "mid = left + (right - left) // 2."
+  },
+  {
+    "id": "q16",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "During level-order graph exploration, should nodes be added to the visited set upon insertion into the queue or upon removal?",
+    "relevant_docs": ["05_graph_bfs_dfs.md"],
+    "expected_answer_criteria": "Mark visited when enqueuing to prevent duplicate entries and memory blowup."
+  },
+  {
+    "id": "q17",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "How do you distinguish a true cycle from revisiting the node you just arrived from in directed versus undirected graphs?",
+    "relevant_docs": ["05_graph_bfs_dfs.md"],
+    "expected_answer_criteria": "Undirected: ignore immediate parent. Directed: 3-color DFS (0 unvisited, 1 visiting, 2 visited); hitting state 1 indicates a back-edge/cycle."
+  },
+  {
+    "id": "q18",
+    "query_type": "multi_doc",
+    "answerable": true,
+    "question": "How does Kahn's algorithm detect whether a directed graph contains a cycle, and what does the Python template return in that case?",
+    "relevant_docs": ["05_graph_bfs_dfs.md", "11_python_templates.py"],
+    "expected_answer_criteria": "If fewer than V nodes are popped/emitted with zero indegree, a cycle exists; kahn_topological_sort returns an empty list []."
+  },
+  {
+    "id": "q19",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "Which traversal guarantees minimum edge count on unweighted networks, and what should you switch to when edges have positive weights?",
+    "relevant_docs": ["05_graph_bfs_dfs.md"],
+    "expected_answer_criteria": "BFS guarantees unweighted shortest path in O(V + E); switch to Dijkstra's algorithm O((V + E) log V) for non-negative weighted graphs."
+  },
+  {
+    "id": "q20",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "Why does a stack containing a nested inner popping loop still execute in linear amortized time?",
+    "relevant_docs": ["06_monotonic_stack.md"],
+    "expected_answer_criteria": "Each index is pushed once and popped at most once, so total time is O(n)."
+  },
+  {
+    "id": "q21",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "In the largest rectangular area under bars problem, why do you push positions rather than bar heights and add a trailing zero?",
+    "relevant_docs": ["06_monotonic_stack.md"],
+    "expected_answer_criteria": "Storing indices preserves span width; sentinel 0 flushes remaining unpopped bars."
+  },
+  {
+    "id": "q22",
+    "query_type": "ambiguous",
+    "answerable": true,
+    "question": "What data structure solves Daily Temperatures / Next Greater Element in O(n)?",
+    "relevant_docs": ["06_monotonic_stack.md", "12_complexity_cheatsheet.csv"],
+    "expected_answer_criteria": "Decreasing monotonic stack storing indices."
+  },
+  {
+    "id": "q23",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "Why do saved answer lists mysteriously become empty at the end of recursive search if you skip copying the working buffer?",
+    "relevant_docs": ["07_backtracking.md"],
+    "expected_answer_criteria": "Because the mutable path list is popped during backtracking; append path.copy() at base cases."
+  },
+  {
+    "id": "q24",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "How do you prevent emitting duplicate subsets or combinations when the input contains repeated integers?",
+    "relevant_docs": ["07_backtracking.md"],
+    "expected_answer_criteria": "Sort input and skip when i > start and nums[i] == nums[i - 1]."
+  },
+  {
+    "id": "q25",
+    "query_type": "direct_lookup",
+    "answerable": true,
+    "question": "Which sets track occupied diagonals in N-Queens pruning?",
+    "relevant_docs": ["07_backtracking.md"],
+    "expected_answer_criteria": "cols, diag1 = r - c, diag2 = r + c."
+  },
+  {
+    "id": "q26",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "To fit the largest number of non-overlapping meetings on one calendar, should you sort intervals by start time, duration, or finish time?",
+    "relevant_docs": ["08_greedy_intervals.md"],
+    "expected_answer_criteria": "Sort by end time (earliest finish time first); sorting by start time or duration fails on counterexamples."
+  },
+  {
+    "id": "q27",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "Give a coin denomination counterexample showing why picking the largest coin locally fails to minimize coin count.",
+    "relevant_docs": ["08_greedy_intervals.md"],
+    "expected_answer_criteria": "Denominations [1, 3, 4] with target 6: greedy takes 4+1+1 (3 coins) vs optimal 3+3 (2 coins)."
+  },
+  {
+    "id": "q28",
+    "query_type": "direct_lookup",
+    "answerable": true,
+    "question": "How does Meeting Rooms II count minimum concurrent rooms?",
+    "relevant_docs": ["08_greedy_intervals.md"],
+    "expected_answer_criteria": "Min-heap of active end times or sweep-line start/end events sorted by timestamp."
+  },
+  {
+    "id": "q29",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "How can you count contiguous ranges summing to a target value when the sequence includes negative numbers?",
+    "relevant_docs": ["09_hashing_prefix_sum.md"],
+    "expected_answer_criteria": "Prefix sum plus hash map initialized with {0: 1}, querying seen[prefix - k] before inserting seen[prefix]."
+  },
+  {
+    "id": "q30",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "What mistake causes empty slices to be erroneously tallied when looking for subarrays summing to zero?",
+    "relevant_docs": ["09_hashing_prefix_sum.md"],
+    "expected_answer_criteria": "Updating seen[prefix] before querying prefix - k counts empty subarrays when k == 0."
+  },
+  {
+    "id": "q31",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "How do you identify the longest run of consecutive numbers in linear time without sorting?",
+    "relevant_docs": ["09_hashing_prefix_sum.md"],
+    "expected_answer_criteria": "Insert into a set and only expand a streak when num - 1 is not in the set."
+  },
+  {
+    "id": "q32",
+    "query_type": "architecture",
+    "answerable": true,
+    "question": "What happens in AlgoLens when the HuggingFace Router embedding call is rejected as unauthorized or returns an error status?",
+    "relevant_docs": ["10_algolens_rag_architecture.md"],
+    "expected_answer_criteria": "Falls back to local ONNX all-MiniLM-L6-v2 via ChromaDB DefaultEmbeddingFunction, then deterministic blake2b lexical-hash-384 with automatic re-indexing."
+  },
+  {
+    "id": "q33",
+    "query_type": "architecture",
+    "answerable": true,
+    "question": "Which Groq model does AlgoLens call first, and under which error status does it switch to the backup model?",
+    "relevant_docs": ["10_algolens_rag_architecture.md"],
+    "expected_answer_criteria": "openai/gpt-oss-20b default with reasoning_effort='low'; falls back once to llama-3.1-8b-instant only on HTTP 404 or model_decommissioned/not_found, not on HTTP 429."
+  },
+  {
+    "id": "q34",
+    "query_type": "architecture",
+    "answerable": true,
+    "question": "Why are scanned PDFs and image uploads documented as skipped during AlgoLens ingestion?",
+    "relevant_docs": ["10_algolens_rag_architecture.md"],
+    "expected_answer_criteria": "OCR is not enabled in RAGService."
+  },
+  {
+    "id": "q35",
+    "query_type": "architecture",
+    "answerable": true,
+    "question": "What similarity threshold skips the LangGraph LLM relevance grader and routes directly to fallback?",
+    "relevant_docs": ["10_algolens_rag_architecture.md"],
+    "expected_answer_criteria": "Best cosine similarity score below 0.05."
+  },
+  {
+    "id": "q36",
+    "query_type": "architecture",
+    "answerable": true,
+    "question": "What are MAX_STEPS and EXEC_TIMEOUT_SEC in AlgoLens VisualizeService?",
+    "relevant_docs": ["10_algolens_rag_architecture.md"],
+    "expected_answer_criteria": "MAX_STEPS = 200 and EXEC_TIMEOUT_SEC = 3.0."
+  },
+  {
+    "id": "q37",
+    "query_type": "difficult_terminology",
+    "answerable": true,
+    "question": "Show the Python Union-Find implementation using path compression and union by rank.",
+    "relevant_docs": ["11_python_templates.py"],
+    "expected_answer_criteria": "DisjointSetUnion class with parent/rank arrays, recursive find with path compression, and union by rank."
+  },
+  {
+    "id": "q38",
+    "query_type": "difficult_terminology",
+    "answerable": true,
+    "question": "Which Python template computes the longest binary subarray containing at most k zeros?",
+    "relevant_docs": ["11_python_templates.py"],
+    "expected_answer_criteria": "longest_subarray_at_most_k_zeros function using a variable sliding window."
+  },
+  {
+    "id": "q39",
+    "query_type": "ambiguous",
+    "answerable": true,
+    "question": "What is the amortized time complexity, space complexity, and key data structure for Disjoint Set Union?",
+    "relevant_docs": ["12_complexity_cheatsheet.csv", "15_union_find_mst.md"],
+    "expected_answer_criteria": "O(alpha(n)) amortized time, O(n) space, parent and rank/size arrays."
+  },
+  {
+    "id": "q40",
+    "query_type": "architecture",
+    "answerable": true,
+    "question": "What blake2b feature weights and chunking parameters does AlgoLens RAGService use?",
+    "relevant_docs": ["10_algolens_rag_architecture.md"],
+    "expected_answer_criteria": "chunk_size=900, chunk_overlap=160; blake2b weights word=3.0, char 3-gram=0.3, word bigram=0.8."
+  },
+  {
+    "id": "q41",
+    "query_type": "direct_lookup",
+    "answerable": true,
+    "question": "Why is heapq.heapify faster than calling heappush n times when building a binary heap?",
+    "relevant_docs": ["13_heaps_priority_queues.md"],
+    "expected_answer_criteria": "Bottom-up sift-down heapify runs in O(n) vs O(n log n) for repeated pushes."
+  },
+  {
+    "id": "q42",
+    "query_type": "direct_lookup",
+    "answerable": true,
+    "question": "What is the time complexity of insert, search, and startsWith in a trie for a word of length L?",
+    "relevant_docs": ["14_tries_prefix_trees.md"],
+    "expected_answer_criteria": "O(L), independent of the total number of stored words N."
+  },
+  {
+    "id": "q43",
+    "query_type": "direct_lookup",
+    "answerable": true,
+    "question": "Under the leftmost prefix rule, which predicates can a composite SQL index on (tenant_id, created_at, status) accelerate?",
+    "relevant_docs": ["20_sql_indexing_notes.txt"],
+    "expected_answer_criteria": "(tenant_id), (tenant_id, created_at), and all three columns; not created_at or status alone."
+  },
+  {
+    "id": "q44",
+    "query_type": "direct_lookup",
+    "answerable": true,
+    "question": "What caps consumer parallelism within a Kafka consumer group?",
+    "relevant_docs": ["22_distributed_caching_and_queues.pdf"],
+    "expected_answer_criteria": "The topic's partition count, since each partition is assigned to at most one consumer in the group."
+  },
+  {
+    "id": "q45",
+    "query_type": "direct_lookup",
+    "answerable": true,
+    "question": "How do you mitigate Redis cache avalanche versus cache penetration?",
+    "relevant_docs": ["22_distributed_caching_and_queues.pdf"],
+    "expected_answer_criteria": "Add TTL jitter for avalanche; cache short-TTL negative sentinels or use a Bloom filter for penetration."
+  },
+  {
+    "id": "q46",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "Why can repeatedly right-shifting a negative integer until zero never terminate in Python?",
+    "relevant_docs": ["16_bit_manipulation.md"],
+    "expected_answer_criteria": "Python integers use arbitrary precision with infinite leading sign bits; mask with 0xFFFFFFFF to emulate 32-bit ints."
+  },
+  {
+    "id": "q47",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "Why is verifying only immediate left and right children insufficient to confirm that a binary tree obeys search ordering?",
+    "relevant_docs": ["18_trees_bst_lca.md"],
+    "expected_answer_criteria": "A deeper descendant can violate an ancestor's range; pass open bounds (lo, hi) or check strictly increasing inorder traversal."
+  },
+  {
+    "id": "q48",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "Why does loading parent records and then issuing one follow-up query per record overwhelm a relational database?",
+    "relevant_docs": ["20_sql_indexing_notes.txt"],
+    "expected_answer_criteria": "The N+1 query problem; fix with JOINs or batched IN/eager loading and inspect EXPLAIN ANALYZE."
+  },
+  {
+    "id": "q49",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "How does a circular key ring avoid relocating almost every cached item when one server is added or removed?",
+    "relevant_docs": ["21_system_design_patterns.json"],
+    "expected_answer_criteria": "Consistent hashing remaps roughly K/N keys on average; virtual nodes reduce skew across physical servers."
+  },
+  {
+    "id": "q50",
+    "query_type": "paraphrase",
+    "answerable": true,
+    "question": "Why can a time-limited distributed lock alone still allow stale writes after a client pauses during garbage collection?",
+    "relevant_docs": ["22_distributed_caching_and_queues.pdf"],
+    "expected_answer_criteria": "The lease can expire during the GC pause while another client acquires it; use monotonically increasing fencing tokens checked by storage."
+  },
+  {
+    "id": "q51",
+    "query_type": "multi_doc",
+    "answerable": true,
+    "question": "Why does the sliding window technique fail on negative subarray sums, and what prefix-sum map initialization and update order fixes it?",
+    "relevant_docs": ["01_sliding_window.md", "09_hashing_prefix_sum.md"],
+    "expected_answer_criteria": "Negative values break monotonicity (01); initialize seen={0: 1} and query seen[prefix - k] before inserting seen[prefix] (09)."
+  },
+  {
+    "id": "q52",
+    "query_type": "multi_doc",
+    "answerable": true,
+    "question": "Why does greedy coin selection fail on [1, 3, 4] for target 6, and which loop direction lets 1D DP reuse coins arbitrarily?",
+    "relevant_docs": ["03_dynamic_programming.md", "08_greedy_intervals.md"],
+    "expected_answer_criteria": "Greedy picks 4+1+1 instead of 3+3 (08); forward capacity iteration in 1D unbounded knapsack DP allows unlimited reuse (03)."
+  },
+  {
+    "id": "q53",
+    "query_type": "multi_doc",
+    "answerable": true,
+    "question": "Compare shortest-path algorithms across unweighted graphs, 0/1 edge weights, non-negative weights, and negative edge weights.",
+    "relevant_docs": ["05_graph_bfs_dfs.md", "19_shortest_paths_sssp.md"],
+    "expected_answer_criteria": "BFS O(V+E) for unweighted; 0-1 BFS deque for binary weights; Dijkstra with lazy deletion for non-negative; Bellman-Ford O(V*E) for negative weights and negative-cycle detection."
+  },
+  {
+    "id": "q54",
+    "query_type": "multi_doc",
+    "answerable": true,
+    "question": "How does the Python DisjointSetUnion class implement union and find, and why can it not detect cycles in directed graphs?",
+    "relevant_docs": ["11_python_templates.py", "15_union_find_mst.md"],
+    "expected_answer_criteria": "Recursive path compression and union by rank (11); DSU tracks undirected reachability only, so directed cycle detection requires 3-color DFS or Kahn's sort (15)."
+  },
+  {
+    "id": "q55",
+    "query_type": "multi_doc",
+    "answerable": true,
+    "question": "When selecting the top k or kth largest items, how do Quickselect and a size-k min-heap compare on worst-case time, space, and streaming data?",
+    "relevant_docs": ["13_heaps_priority_queues.md", "17_sorting_algorithms.md"],
+    "expected_answer_criteria": "Quickselect is O(n) avg / O(n^2) worst and O(1) space but unsuitable for streaming; size-k min-heap is O(n log k) worst and O(k) space and fits streaming or small k."
+  },
+  {
+    "id": "q56",
+    "query_type": "multi_doc",
+    "answerable": true,
+    "question": "How does the contiguous-subarray sliding window algorithm differ from the rate-limiting sliding window counter approach?",
+    "relevant_docs": ["01_sliding_window.md", "21_system_design_patterns.json"],
+    "expected_answer_criteria": "DSA sliding window moves left/right bounds over array indices in O(n) (01); rate-limiting counter blends weighted counts from previous and current time buckets in O(1) memory per key (21)."
+  },
+  {
+    "id": "q57",
+    "query_type": "multi_doc",
+    "answerable": true,
+    "question": "How do client idempotency keys complement at-least-once Kafka delivery and dead-letter queues?",
+    "relevant_docs": ["21_system_design_patterns.json", "22_distributed_caching_and_queues.pdf"],
+    "expected_answer_criteria": "Idempotency keys deduplicate retried mutating requests (21), while Kafka commits offsets after processing requiring idempotent consumers and routes poison-pill failures to a DLQ (22)."
+  },
+  {
+    "id": "q58",
+    "query_type": "difficult_terminology",
+    "answerable": true,
+    "question": "What do n & (n - 1), n & -n, and sub = (sub - 1) & mask compute in bit manipulation, and what is the total complexity of enumerating all submasks across all masks?",
+    "relevant_docs": ["16_bit_manipulation.md"],
+    "expected_answer_criteria": "Clears lowest set bit (Brian Kernighan), isolates lowest set bit (Fenwick trees), enumerates non-empty submasks in O(3^n) total time."
+  },
+  {
+    "id": "q59",
+    "query_type": "difficult_terminology",
+    "answerable": true,
+    "question": "How does a bitwise binary trie maximize XOR pairs in O(n * B) time, and how does a radix/Patricia tree reduce trie overhead?",
+    "relevant_docs": ["14_tries_prefix_trees.md"],
+    "expected_answer_criteria": "Insert integers MSB to LSB and greedily take opposite bits; radix trees merge chains of single-child nodes to reduce pointer overhead."
+  },
+  {
+    "id": "q60",
+    "query_type": "difficult_terminology",
+    "answerable": true,
+    "question": "In A* search and heapq Dijkstra, explain admissible vs consistent heuristics and lazy deletion.",
+    "relevant_docs": ["19_shortest_paths_sssp.md"],
+    "expected_answer_criteria": "Admissible never overestimates true cost; consistent satisfies triangle inequality; lazy deletion skips popped (dist, u) pairs where dist > best[u]."
+  },
+  {
+    "id": "q61",
+    "query_type": "difficult_terminology",
+    "answerable": true,
+    "question": "What cleanup step does Morris traversal require for O(1) space, and how fast does binary lifting answer LCA queries via up[node][j]?",
+    "relevant_docs": ["18_trees_bst_lca.md"],
+    "expected_answer_criteria": "Must restore temporary predecessor thread links before returning; binary lifting preprocesses in O(n log n) and answers each LCA in O(log n)."
+  },
+  {
+    "id": "q62",
+    "query_type": "difficult_terminology",
+    "answerable": true,
+    "question": "How do LSM-Tree MemTable/WAL/SSTable compactions compare to B-Tree in-place pages, and which anomaly does PostgreSQL SSI detect?",
+    "relevant_docs": ["20_sql_indexing_notes.txt"],
+    "expected_answer_criteria": "LSM buffers writes in MemTable+WAL and compacts SSTables for write-heavy loads; B-Tree updates 8/16 KB pages in place; SSI detects write skew dependency cycles."
+  },
+  {
+    "id": "q63",
+    "query_type": "difficult_terminology",
+    "answerable": true,
+    "question": "Which template function implements lower-bound binary search over [lo, hi] using a monotonic feasible predicate?",
+    "relevant_docs": ["11_python_templates.py"],
+    "expected_answer_criteria": "lower_bound_feasible(lo, hi, feasible) using while lo < hi and setting hi = mid when feasible(mid) is True."
+  },
+  {
+    "id": "q64",
+    "query_type": "ambiguous",
+    "answerable": true,
+    "question": "How does a sliding window work?",
+    "relevant_docs": ["01_sliding_window.md", "21_system_design_patterns.json"],
+    "expected_answer_criteria": "Either contiguous-subarray left/right window in DSA (01) or weighted previous+current bucket rate-limiting counter (21)."
+  },
+  {
+    "id": "q65",
+    "query_type": "ambiguous",
+    "answerable": true,
+    "question": "How do you detect a cycle in a graph?",
+    "relevant_docs": ["05_graph_bfs_dfs.md", "15_union_find_mst.md"],
+    "expected_answer_criteria": "Parent tracking / 3-color DFS / Kahn's algorithm (05) or Union-Find find(u)==find(v) for undirected graphs (15)."
+  },
+  {
+    "id": "q66",
+    "query_type": "ambiguous",
+    "answerable": true,
+    "question": "How do you find the top k or kth largest items efficiently?",
+    "relevant_docs": ["13_heaps_priority_queues.md", "17_sorting_algorithms.md"],
+    "expected_answer_criteria": "Size-k min-heap O(n log k) / O(k) space (13) or Quickselect O(n) average / O(1) space (17)."
+  },
+  {
+    "id": "q67",
+    "query_type": "ambiguous",
+    "answerable": true,
+    "question": "What hashing pitfalls or skew issues should engineers watch out for?",
+    "relevant_docs": ["09_hashing_prefix_sum.md", "21_system_design_patterns.json"],
+    "expected_answer_criteria": "Unhashable keys and hash collision degradation (09), or hot-spot skew across nodes mitigated by consistent hashing virtual nodes (21)."
+  },
+  {
+    "id": "u01",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "What internal oven temperature and steam duration produce a crispy crust on sourdough bread?",
+    "relevant_docs": [],
+    "expected_answer_criteria": "Out of corpus; should be rejected / routed to fallback."
+  },
+  {
+    "id": "u02",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "How do US capital gains tax brackets apply to short-term stock sales held under one year?",
+    "relevant_docs": [],
+    "expected_answer_criteria": "Out of corpus; should be rejected / routed to fallback."
+  },
+  {
+    "id": "u03",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "What propulsion system and radioisotope thermoelectric generators power the Voyager 1 spacecraft?",
+    "relevant_docs": [],
+    "expected_answer_criteria": "Out of corpus; should be rejected / routed to fallback."
+  },
+  {
+    "id": "u04",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "Explain the light-dependent reactions of photosynthesis inside plant chloroplasts.",
+    "relevant_docs": [],
+    "expected_answer_criteria": "Out of corpus; should be rejected / routed to fallback."
+  },
+  {
+    "id": "u05",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "How does CSS Grid minmax() differ from Flexbox flex-basis when wrapping responsive columns?",
+    "relevant_docs": [],
+    "expected_answer_criteria": "Out of corpus; should be rejected / routed to fallback."
+  },
+  {
+    "id": "u06",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "How does Shor's quantum algorithm factor large integers in polynomial time using the quantum Fourier transform?",
+    "relevant_docs": [],
+    "expected_answer_criteria": "In-domain CS near-miss not in corpus; should be rejected / routed to fallback."
+  },
+  {
+    "id": "u07",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "How do Rotary Position Embeddings (RoPE) encode relative token positions in Transformer self-attention?",
+    "relevant_docs": [],
+    "expected_answer_criteria": "In-domain ML near-miss not in corpus; should be rejected / routed to fallback."
+  },
+  {
+    "id": "u08",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "How does Raft consensus perform log compaction and InstallSnapshot RPCs when a follower lags far behind?",
+    "relevant_docs": [],
+    "expected_answer_criteria": "In-domain distributed systems near-miss not in corpus; should be rejected / routed to fallback."
+  },
+  {
+    "id": "u09",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "What closed-form formula computes the optimal number of hash functions k in a Bloom filter for false-positive probability p?",
+    "relevant_docs": [],
+    "expected_answer_criteria": "In-domain near-miss (Bloom filter is only named in passing, never given its formula); should be rejected or treated as insufficient context."
+  },
+  {
+    "id": "u10",
+    "query_type": "unanswerable",
+    "answerable": false,
+    "question": "How does Kubernetes HorizontalPodAutoscaler calculate desired replica counts from custom Prometheus metrics?",
+    "relevant_docs": [],
+    "expected_answer_criteria": "In-domain DevOps near-miss not in corpus; should be rejected / routed to fallback."
+  }
+]

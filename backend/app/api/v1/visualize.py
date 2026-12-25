@@ -16,8 +16,8 @@ def trace_execution(request: VisualizeRequest) -> VisualizeResponse:
     try:
         return _service.trace(request)
     except Exception as exc:
-        logger.exception("visualize/trace failed")
+        logger.warning("visualize/trace failed (%s)", type(exc).__name__)
         raise HTTPException(
             status_code=500,
-            detail=f"Visualization failed: {exc}",
+            detail="Visualization failed due to an internal error.",
         ) from exc

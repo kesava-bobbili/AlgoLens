@@ -1,0 +1,32 @@
+{
+  "domain": "system_design_patterns",
+  "topics": [
+    {
+      "name": "rate_limiting",
+      "algorithms": {
+        "token_bucket": "Refills tokens at a steady rate up to bucket capacity; permits controlled short bursts while enforcing average throughput.",
+        "leaky_bucket": "Queues incoming requests and drains them at a fixed constant rate; smooths outbound traffic spikes.",
+        "fixed_window_counter": "Counts requests per aligned time bucket; simple in Redis INCR + EXPIRE but allows up to 2x burst right across window boundaries.",
+        "sliding_window_counter": "Combines weighted count from the previous bucket with the current bucket to approximate a true sliding window log with O(1) memory per key."
+      },
+      "note": "Distinguish rate-limiting sliding window counters from DSA contiguous-subarray sliding window algorithms."
+    },
+    {
+      "name": "consistent_hashing",
+      "summary": "Maps both servers and cache keys onto a circular hash ring so adding or removing a node remaps only about K/N keys on average instead of rehashing nearly everything with modulo N.",
+      "virtual_nodes": "Assign multiple virtual token positions (vnodes) per physical server to reduce skew and hot-spot variance across heterogeneous nodes."
+    },
+    {
+      "name": "caching_strategies",
+      "cache_aside": "Application checks cache first; on miss reads database and populates cache. Resilient to cache failure but faces cold-miss and race-condition staleness.",
+      "write_through": "Writes synchronously to both cache and database before acknowledging; stronger freshness at higher write latency.",
+      "eviction_policies": "LRU (doubly linked list + hash map) evicts least recently used entries; LFU evicts least frequently used entries; TinyLFU resists one-hit-wonder scan pollution."
+    },
+    {
+      "name": "resilience_patterns",
+      "circuit_breaker": "Transitions closed -> open -> half-open after error thresholds trip so failing downstream dependencies recover without cascading thread exhaustion.",
+      "idempotency_keys": "Clients send a unique token on mutating POST retries so payment or order endpoints deduplicate duplicate network deliveries safely.",
+      "backpressure": "Bounded queues with explicit 429 load shedding prevent unbounded memory growth when producers outpace consumers."
+    }
+  ]
+}

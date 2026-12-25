@@ -1,0 +1,155 @@
+task_id,estimated_date,y_true,all_true_labels,rule_based_keyword_classifier,tfidf_logistic_regression,hf_finetuned:sentence-transformers/all-MiniLM-L6-v2:unweighted,hf_finetuned:sentence-transformers/all-MiniLM-L6-v2:sqrt_inverse,hf_finetuned:sentence-transformers/all-MiniLM-L6-v2:inverse_freq,hf_finetuned:sentence-transformers/all-MiniLM-L6-v2:inverse_freq:len384
+shortest-distance-after-road-addition-queries-i,2024-08-04,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Binary Search,Binary Search
+shortest-distance-after-road-addition-queries-ii,2024-08-04,Graph / BFS / DFS,Graph / BFS / DFS|Greedy,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Binary Search
+number-of-subsequences-with-odd-sum,2024-08-04,Dynamic Programming,Dynamic Programming,Hashing,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming
+count-the-number-of-good-nodes,2024-08-11,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS
+find-the-count-of-monotonic-pairs-i,2024-08-11,Dynamic Programming,Dynamic Programming,Hashing,Binary Search,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming
+find-the-count-of-monotonic-pairs-ii,2024-08-11,Dynamic Programming,Dynamic Programming,Hashing,Binary Search,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming
+find-the-power-of-k-size-subarrays-i,2024-08-11,Sliding Window,Sliding Window,Dynamic Programming,Sliding Window,Greedy,Sliding Window,Sliding Window,Sliding Window
+find-the-power-of-k-size-subarrays-ii,2024-08-11,Sliding Window,Sliding Window,Dynamic Programming,Sliding Window,Greedy,Sliding Window,Sliding Window,Sliding Window
+maximum-value-sum-by-placing-three-rooks-i,2024-08-11,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming
+maximum-value-sum-by-placing-three-rooks-ii,2024-08-11,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming
+count-substrings-that-satisfy-k-constraint-i,2024-08-18,Sliding Window,Sliding Window,Sliding Window,Sliding Window,Greedy,Sliding Window,Sliding Window,Sliding Window
+maximum-energy-boost-from-two-drinks,2024-08-18,Dynamic Programming,Dynamic Programming,Dynamic Programming,Greedy,Dynamic Programming,Dynamic Programming,Greedy,Greedy
+find-the-largest-palindrome-divisible-by-k,2024-08-18,Dynamic Programming,Dynamic Programming|Greedy,OUT_OF_SET,Dynamic Programming,Dynamic Programming,Greedy,Greedy,Greedy
+count-substrings-that-satisfy-k-constraint-ii,2024-08-18,Sliding Window,Sliding Window|Binary Search,OUT_OF_SET,Sliding Window,Hashing,Hashing,Binary Search,Sliding Window
+count-almost-equal-pairs-i,2024-08-25,Hashing,Hashing,Hashing,Hashing,Hashing,Hashing,Hashing,Hashing
+count-almost-equal-pairs-ii,2024-08-25,Hashing,Hashing,Hashing,Hashing,Hashing,Hashing,Hashing,Hashing
+constructing-two-increasing-arrays,2024-08-25,Dynamic Programming,Dynamic Programming,Dynamic Programming,Greedy,Greedy,Greedy,Greedy,Greedy
+find-the-count-of-good-integers,2024-08-25,Hashing,Hashing,Hashing,Dynamic Programming,Dynamic Programming,Dynamic Programming,Greedy,Greedy
+minimum-amount-of-damage-dealt-to-bob,2024-08-25,Greedy,Greedy,Dynamic Programming,Dynamic Programming,Dynamic Programming,Greedy,Greedy,Greedy
+select-cells-in-grid-with-maximum-score,2024-09-01,Dynamic Programming,Dynamic Programming,Hashing,Dynamic Programming,Dynamic Programming,Greedy,Greedy,Greedy
+maximum-xor-score-subarray-queries,2024-09-01,Dynamic Programming,Dynamic Programming,Dynamic Programming,Binary Search,Greedy,Binary Search,Binary Search,Binary Search
+maximum-total-area-occupied-by-pistons,2024-09-01,Hashing,Hashing,Dynamic Programming,Greedy,Dynamic Programming,Dynamic Programming,Greedy,Greedy
+maximize-score-of-numbers-in-ranges,2024-09-08,Binary Search,Binary Search|Greedy,Dynamic Programming,Binary Search,Dynamic Programming,Dynamic Programming,Greedy,Greedy
+reach-end-of-array-with-max-score,2024-09-08,Greedy,Greedy,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Greedy
+maximum-number-of-moves-to-kill-all-pawns,2024-09-08,Graph / BFS / DFS,Graph / BFS / DFS,Hashing,Dynamic Programming,Dynamic Programming,Dynamic Programming,Greedy,Greedy
+sum-of-consecutive-subarrays,2024-09-08,Dynamic Programming,Dynamic Programming,Hashing,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Sliding Window
+find-a-safe-walk-through-a-grid,2024-09-08,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Dynamic Programming
+find-the-maximum-sequence-value-of-array,2024-09-08,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Greedy,Dynamic Programming
+length-of-the-longest-increasing-path,2024-09-08,Binary Search,Binary Search,Dynamic Programming,Hashing,Dynamic Programming,Dynamic Programming,Binary Search,Graph / BFS / DFS
+the-two-sneaky-numbers-of-digitville,2024-09-15,Hashing,Hashing,OUT_OF_SET,Hashing,Hashing,Hashing,Hashing,Hashing
+maximum-multiplication-score,2024-09-15,Dynamic Programming,Dynamic Programming,Dynamic Programming,Greedy,Dynamic Programming,Dynamic Programming,Greedy,Greedy
+minimum-number-of-valid-strings-to-form-target-i,2024-09-15,Dynamic Programming,Dynamic Programming|Binary Search,Hashing,Hashing,Dynamic Programming,Greedy,Hashing,Greedy
+minimum-number-of-valid-strings-to-form-target-ii,2024-09-15,Dynamic Programming,Dynamic Programming|Binary Search,Hashing,Hashing,Dynamic Programming,Greedy,Hashing,Greedy
+report-spam-message,2024-09-22,Hashing,Hashing,OUT_OF_SET,Hashing,Hashing,Hashing,Hashing,Hashing
+minimum-number-of-seconds-to-make-mountain-height-zero,2024-09-22,Binary Search,Binary Search|Greedy,Dynamic Programming,Greedy,Dynamic Programming,Greedy,Greedy,Greedy
+count-substrings-that-can-be-rearranged-to-contain-a-string-i,2024-09-22,Sliding Window,Sliding Window|Hashing,Sliding Window,Hashing,Hashing,Sliding Window,Sliding Window,Sliding Window
+count-substrings-that-can-be-rearranged-to-contain-a-string-ii,2024-09-22,Sliding Window,Sliding Window|Hashing,Sliding Window,Hashing,Hashing,Sliding Window,Sliding Window,Sliding Window
+sum-of-consecutive-subsequences,2024-09-22,Dynamic Programming,Dynamic Programming|Hashing,Hashing,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming
+maximize-the-total-height-of-unique-towers,2024-09-22,Greedy,Greedy,Dynamic Programming,Greedy,Dynamic Programming,Dynamic Programming,Greedy,Greedy
+find-the-lexicographically-smallest-valid-sequence,2024-09-22,Dynamic Programming,Dynamic Programming|Greedy,Binary Search,Greedy,Hashing,Binary Search,Binary Search,Binary Search
+count-of-substrings-containing-every-vowel-and-k-consonants-i,2024-09-29,Sliding Window,Sliding Window|Hashing,Sliding Window,Sliding Window,Hashing,Sliding Window,Sliding Window,Sliding Window
+count-of-substrings-containing-every-vowel-and-k-consonants-ii,2024-09-29,Sliding Window,Sliding Window|Hashing,Sliding Window,Sliding Window,Hashing,Sliding Window,Sliding Window,Sliding Window
+remove-methods-from-project,2024-10-06,Graph / BFS / DFS,Graph / BFS / DFS,Hashing,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Binary Search,Graph / BFS / DFS
+construct-2d-grid-matching-graph-layout,2024-10-06,Graph / BFS / DFS,Graph / BFS / DFS|Hashing,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS
+sorted-gcd-pair-queries,2024-10-06,Binary Search,Binary Search|Hashing,Binary Search,Binary Search,Hashing,Hashing,Hashing,Binary Search
+find-the-last-marked-nodes-in-tree,2024-10-06,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS
+find-maximum-removals-from-source-string,2024-10-06,Dynamic Programming,Dynamic Programming|Hashing,Dynamic Programming,Greedy,Dynamic Programming,Binary Search,Binary Search,Binary Search
+find-the-number-of-possible-ways-for-an-event,2024-10-06,Dynamic Programming,Dynamic Programming,Hashing,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming
+find-x-sum-of-all-k-long-subarrays-i,2024-10-06,Sliding Window,Sliding Window|Hashing,Hashing,Hashing,Hashing,Sliding Window,Sliding Window,Sliding Window
+k-th-largest-perfect-subtree-size-in-binary-tree,2024-10-13,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS
+count-the-number-of-winning-sequences,2024-10-13,Dynamic Programming,Dynamic Programming,Sliding Window,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming
+find-x-sum-of-all-k-long-subarrays-ii,2024-10-13,Sliding Window,Sliding Window|Hashing,Hashing,Hashing,Hashing,Sliding Window,Sliding Window,Sliding Window
+minimize-connected-groups-by-inserting-interval,2024-10-13,Sliding Window,Sliding Window|Binary Search,Dynamic Programming,Binary Search,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS
+count-substrings-with-k-frequency-characters-i,2024-10-20,Sliding Window,Sliding Window|Hashing,OUT_OF_SET,Sliding Window,Hashing,Sliding Window,Sliding Window,Sliding Window
+minimum-division-operations-to-make-array-non-decreasing,2024-10-20,Greedy,Greedy,Dynamic Programming,Greedy,Dynamic Programming,Greedy,Greedy,Greedy
+check-if-dfs-strings-are-palindromes,2024-10-20,Graph / BFS / DFS,Graph / BFS / DFS|Hashing,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS
+count-substrings-with-k-frequency-characters-ii,2024-10-20,Sliding Window,Sliding Window|Hashing,OUT_OF_SET,Sliding Window,Hashing,Sliding Window,Sliding Window,Sliding Window
+find-subtree-sizes-after-changes,2024-10-20,Graph / BFS / DFS,Graph / BFS / DFS|Hashing,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS
+maximum-points-tourist-can-earn,2024-10-20,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming
+find-the-original-typed-string-ii,2024-10-20,Dynamic Programming,Dynamic Programming,OUT_OF_SET,Dynamic Programming,Dynamic Programming,Dynamic Programming,Greedy,Greedy
+total-characters-in-string-after-transformations-i,2024-10-27,Dynamic Programming,Dynamic Programming|Hashing,OUT_OF_SET,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming
+find-the-number-of-subsequences-with-equal-gcd,2024-10-27,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Hashing
+total-characters-in-string-after-transformations-ii,2024-10-27,Dynamic Programming,Dynamic Programming|Hashing,Sliding Window,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming
+find-the-number-of-k-even-arrays,2024-10-27,Dynamic Programming,Dynamic Programming,Hashing,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming
+find-minimum-time-to-reach-last-room-i,2024-11-03,Graph / BFS / DFS,Graph / BFS / DFS,Dynamic Programming,Dynamic Programming,Dynamic Programming,Graph / BFS / DFS,Dynamic Programming,Graph / BFS / DFS
+find-minimum-time-to-reach-last-room-ii,2024-11-03,Graph / BFS / DFS,Graph / BFS / DFS,Dynamic Programming,Dynamic Programming,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS
+count-number-of-balanced-permutations,2024-11-03,Dynamic Programming,Dynamic Programming,OUT_OF_SET,Greedy,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming
+maximum-sized-array,2024-11-03,Binary Search,Binary Search,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Greedy,Greedy
+maximum-frequency-of-an-element-after-performing-operations-i,2024-11-03,Sliding Window,Sliding Window|Binary Search,Hashing,Greedy,Greedy,Greedy,Sliding Window,Sliding Window
+maximum-frequency-of-an-element-after-performing-operations-ii,2024-11-03,Sliding Window,Sliding Window|Binary Search,Hashing,Greedy,Greedy,Greedy,Greedy,Sliding Window
+smallest-divisible-digit-product-ii,2024-11-03,Greedy,Greedy,OUT_OF_SET,Greedy,Greedy,Greedy,Greedy,Greedy
+adjacent-increasing-subarrays-detection-ii,2024-11-10,Binary Search,Binary Search,Sliding Window,Sliding Window,Dynamic Programming,Dynamic Programming,Sliding Window,Sliding Window
+sum-of-good-subsequences,2024-11-10,Dynamic Programming,Dynamic Programming|Hashing,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming
+count-k-reducible-numbers-less-than-n,2024-11-10,Dynamic Programming,Dynamic Programming,Hashing,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Greedy
+zero-array-transformation-ii,2024-11-17,Binary Search,Binary Search,Dynamic Programming,Hashing,Greedy,Binary Search,Binary Search,Binary Search
+zero-array-transformation-iii,2024-11-17,Greedy,Greedy,Dynamic Programming,Binary Search,Dynamic Programming,Greedy,Greedy,Binary Search
+find-the-maximum-number-of-fruits-collected,2024-11-17,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Graph / BFS / DFS,Graph / BFS / DFS,Binary Search,Dynamic Programming
+minimum-positive-sum-subarray,2024-11-24,Sliding Window,Sliding Window,Sliding Window,Sliding Window,Greedy,Sliding Window,Sliding Window,Sliding Window
+rearrange-k-substrings-to-form-target-string,2024-11-24,Hashing,Hashing,Sliding Window,Hashing,Dynamic Programming,Dynamic Programming,Greedy,Greedy
+minimum-array-sum,2024-11-24,Dynamic Programming,Dynamic Programming,Hashing,Greedy,Greedy,Greedy,Greedy,Greedy
+maximize-sum-of-weights-after-edge-removals,2024-11-24,Dynamic Programming,Dynamic Programming|Graph / BFS / DFS,Dynamic Programming,Graph / BFS / DFS,Dynamic Programming,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS
+identify-the-largest-outlier-in-an-array,2024-12-01,Hashing,Hashing,Hashing,Hashing,Hashing,Hashing,Binary Search,Hashing
+maximize-the-number-of-target-nodes-after-connecting-trees-i,2024-12-01,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS
+maximize-the-number-of-target-nodes-after-connecting-trees-ii,2024-12-01,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS
+minimum-operations-to-make-array-values-equal-to-k,2024-12-01,Hashing,Hashing,Dynamic Programming,Greedy,Greedy,Greedy,Greedy,Greedy
+minimum-time-to-break-locks-i,2024-12-01,Dynamic Programming,Dynamic Programming|Graph / BFS / DFS,Dynamic Programming,Binary Search,Dynamic Programming,Dynamic Programming,Greedy,Greedy
+digit-operations-to-make-two-integers-equal,2024-12-01,Graph / BFS / DFS,Graph / BFS / DFS,Hashing,Greedy,Dynamic Programming,Dynamic Programming,Greedy,Greedy
+count-connected-components-in-lcm-graph,2024-12-01,Graph / BFS / DFS,Graph / BFS / DFS|Hashing,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS
+maximum-subarray-sum-with-length-divisible-by-k,2024-12-08,Hashing,Hashing,Sliding Window,Sliding Window,Dynamic Programming,Sliding Window,Sliding Window,Sliding Window
+minimum-runes-to-add-to-cast-spell,2024-12-08,Graph / BFS / DFS,Graph / BFS / DFS,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming
+maximize-amount-after-two-days-of-conversions,2024-12-15,Graph / BFS / DFS,Graph / BFS / DFS,Dynamic Programming,Greedy,Greedy,Hashing,Greedy,Greedy
+count-beautiful-splits-in-an-array,2024-12-15,Dynamic Programming,Dynamic Programming,Sliding Window,Hashing,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming
+minimum-operations-to-make-character-frequencies-equal,2024-12-15,Dynamic Programming,Dynamic Programming|Hashing,Dynamic Programming,Greedy,Dynamic Programming,Greedy,Greedy,Greedy
+count-paths-with-the-given-xor-value,2024-12-15,Dynamic Programming,Dynamic Programming,Graph / BFS / DFS,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming
+subsequences-with-a-unique-middle-mode-i,2024-12-15,Hashing,Hashing,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming
+minimum-number-of-operations-to-make-elements-in-array-distinct,2024-12-22,Hashing,Hashing,Dynamic Programming,Greedy,Greedy,Greedy,Greedy,Greedy
+maximum-number-of-distinct-elements-after-operations,2024-12-22,Greedy,Greedy,Dynamic Programming,Greedy,Hashing,Hashing,Greedy,Sliding Window
+smallest-substring-with-identical-characters-i,2024-12-22,Binary Search,Binary Search,Dynamic Programming,Sliding Window,Greedy,Sliding Window,Sliding Window,Sliding Window
+smallest-substring-with-identical-characters-ii,2024-12-22,Binary Search,Binary Search,Dynamic Programming,Sliding Window,Greedy,Sliding Window,Sliding Window,Sliding Window
+minimum-operations-to-make-columns-strictly-increasing,2024-12-29,Greedy,Greedy,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Greedy,Greedy
+count-special-subsequences,2024-12-29,Hashing,Hashing,Dynamic Programming,Binary Search,Dynamic Programming,Dynamic Programming,Greedy,Hashing
+longest-subsequence-with-decreasing-adjacent-difference,2024-12-29,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Sliding Window
+maximize-subarray-sum-after-removing-all-occurrences-of-one-element,2024-12-29,Dynamic Programming,Dynamic Programming,Dynamic Programming,Greedy,Dynamic Programming,Dynamic Programming,Dynamic Programming,Sliding Window
+maximum-subarray-with-equal-products,2025-01-05,Sliding Window,Sliding Window,Dynamic Programming,Sliding Window,Greedy,Sliding Window,Sliding Window,Sliding Window
+find-mirror-score-of-a-string,2025-01-05,Hashing,Hashing,OUT_OF_SET,Hashing,Hashing,Hashing,Greedy,Hashing
+maximum-coins-from-k-consecutive-bags,2025-01-05,Sliding Window,Sliding Window|Binary Search|Greedy,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming
+subsequences-with-a-unique-middle-mode-ii,2025-01-05,Hashing,Hashing,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming
+maximum-amount-of-money-robot-can-earn,2025-01-12,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming
+minimize-the-maximum-edge-weight-of-graph,2025-01-12,Binary Search,Binary Search|Graph / BFS / DFS,Dynamic Programming,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS
+count-non-decreasing-subarrays-after-k-operations,2025-01-12,Sliding Window,Sliding Window,Sliding Window,Sliding Window,Greedy,Sliding Window,Sliding Window,Sliding Window
+minimum-operations-to-make-subarray-elements-equal,2025-01-12,Sliding Window,Sliding Window|Hashing,Dynamic Programming,Sliding Window,Greedy,Greedy,Sliding Window,Sliding Window
+minimum-cost-to-make-arrays-identical,2025-01-12,Greedy,Greedy,Dynamic Programming,Greedy,Dynamic Programming,Dynamic Programming,Dynamic Programming,Greedy
+longest-special-path,2025-01-12,Graph / BFS / DFS,Graph / BFS / DFS|Hashing,Dynamic Programming,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS
+maximum-and-minimum-sums-of-at-most-size-k-subsequences,2025-01-19,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming
+paint-house-iv,2025-01-19,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming
+minimum-unlocked-indices-to-sort-nums,2025-01-19,Hashing,Hashing,Dynamic Programming,Greedy,Dynamic Programming,Dynamic Programming,Greedy,Binary Search
+maximum-frequency-after-subarray-operation,2025-01-26,Dynamic Programming,Dynamic Programming|Greedy|Hashing,Dynamic Programming,Hashing,Hashing,Sliding Window,Sliding Window,Sliding Window
+frequencies-of-shortest-supersequences,2025-01-26,Graph / BFS / DFS,Graph / BFS / DFS,Dynamic Programming,Hashing,Dynamic Programming,Dynamic Programming,Hashing,Hashing
+find-valid-pair-of-adjacent-digits-in-string,2025-01-26,Hashing,Hashing,OUT_OF_SET,Hashing,Hashing,Hashing,Hashing,Hashing
+reschedule-meetings-for-maximum-free-time-i,2025-01-26,Sliding Window,Sliding Window|Greedy,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Greedy,Dynamic Programming
+reschedule-meetings-for-maximum-free-time-ii,2025-01-26,Greedy,Greedy,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Greedy,Dynamic Programming
+minimum-cost-good-caption,2025-01-26,Dynamic Programming,Dynamic Programming,Dynamic Programming,Greedy,Hashing,Hashing,Greedy,Hashing
+maximum-difference-between-even-and-odd-frequency-i,2025-02-02,Hashing,Hashing,Dynamic Programming,Hashing,Greedy,Greedy,Greedy,Sliding Window
+maximum-manhattan-distance-after-k-changes,2025-02-02,Hashing,Hashing,Dynamic Programming,Dynamic Programming,Dynamic Programming,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS
+minimum-increments-for-target-multiples-in-an-array,2025-02-02,Dynamic Programming,Dynamic Programming,Dynamic Programming,Binary Search,Greedy,Greedy,Greedy,Greedy
+maximum-difference-between-even-and-odd-frequency-ii,2025-02-02,Sliding Window,Sliding Window,Dynamic Programming,Sliding Window,Greedy,Sliding Window,Sliding Window,Sliding Window
+assign-elements-to-groups-with-constraints,2025-02-09,Hashing,Hashing,OUT_OF_SET,Greedy,Hashing,Hashing,Hashing,Hashing
+count-substrings-divisible-by-last-digit,2025-02-09,Dynamic Programming,Dynamic Programming,Sliding Window,Hashing,Hashing,Sliding Window,Sliding Window,Sliding Window
+maximize-the-minimum-game-score,2025-02-09,Binary Search,Binary Search|Greedy,Dynamic Programming,Greedy,Dynamic Programming,Dynamic Programming,Greedy,Greedy
+maximum-students-on-a-single-bench,2025-02-09,Hashing,Hashing,Dynamic Programming,Hashing,Greedy,Hashing,Hashing,Hashing
+separate-squares-i,2025-02-09,Binary Search,Binary Search,Dynamic Programming,Binary Search,Greedy,Greedy,Binary Search,Greedy
+separate-squares-ii,2025-02-09,Binary Search,Binary Search,Dynamic Programming,Binary Search,Dynamic Programming,Greedy,Greedy,Dynamic Programming
+shortest-matching-substring,2025-02-09,Binary Search,Binary Search,Dynamic Programming,Sliding Window,Hashing,Sliding Window,Sliding Window,Sliding Window
+eat-pizzas,2025-02-16,Greedy,Greedy,Dynamic Programming,Greedy,Dynamic Programming,Dynamic Programming,Greedy,Greedy
+select-k-disjoint-special-substrings,2025-02-16,Dynamic Programming,Dynamic Programming|Greedy|Hashing,Sliding Window,Hashing,Hashing,Sliding Window,Sliding Window,Sliding Window
+length-of-longest-v-shaped-diagonal-segment,2025-02-16,Dynamic Programming,Dynamic Programming,Dynamic Programming,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS
+maximum-sum-with-at-most-k-elements,2025-02-23,Greedy,Greedy,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming,Greedy,Greedy
+maximize-the-distance-between-points-on-a-square,2025-02-23,Binary Search,Binary Search|Greedy,Dynamic Programming,Binary Search,Dynamic Programming,Dynamic Programming,Dynamic Programming,Graph / BFS / DFS
+maximum-coin-collection,2025-02-23,Dynamic Programming,Dynamic Programming,Dynamic Programming,Binary Search,Dynamic Programming,Dynamic Programming,Greedy,Greedy
+find-the-largest-almost-missing-integer,2025-03-02,Hashing,Hashing,Sliding Window,Sliding Window,Hashing,Sliding Window,Sliding Window,Sliding Window
+longest-palindromic-subsequence-after-at-most-k-operations,2025-03-02,Dynamic Programming,Dynamic Programming,Dynamic Programming,Greedy,Dynamic Programming,Dynamic Programming,Dynamic Programming,Dynamic Programming
+sum-of-k-subarrays-with-length-at-least-m,2025-03-02,Dynamic Programming,Dynamic Programming,Dynamic Programming,Sliding Window,Dynamic Programming,Sliding Window,Sliding Window,Sliding Window
+lexicographically-smallest-generated-string,2025-03-02,Greedy,Greedy,Sliding Window,Sliding Window,Dynamic Programming,Dynamic Programming,Greedy,Greedy
+maximize-profit-from-task-assignment,2025-03-02,Greedy,Greedy,Dynamic Programming,Binary Search,Dynamic Programming,Dynamic Programming,Greedy,Binary Search
+fruits-into-baskets-ii,2025-03-09,Binary Search,Binary Search,OUT_OF_SET,Sliding Window,Greedy,Greedy,Binary Search,Binary Search
+fruits-into-baskets-iii,2025-03-09,Binary Search,Binary Search,OUT_OF_SET,Sliding Window,Greedy,Greedy,Binary Search,Binary Search
+apply-substitutions,2025-03-09,Graph / BFS / DFS,Graph / BFS / DFS|Hashing,Hashing,Hashing,Hashing,Hashing,Hashing,Hashing
+unique-3-digit-even-numbers,2025-03-09,Hashing,Hashing,OUT_OF_SET,Hashing,Hashing,Hashing,Greedy,Hashing
+longest-special-path-ii,2025-03-09,Graph / BFS / DFS,Graph / BFS / DFS|Hashing,Dynamic Programming,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS
+maximum-unique-subarray-sum-after-deletion,2025-03-16,Greedy,Greedy|Hashing,Hashing,Dynamic Programming,Dynamic Programming,Dynamic Programming,Greedy,Greedy
+closest-equal-element-queries,2025-03-16,Binary Search,Binary Search|Hashing,Dynamic Programming,Binary Search,Hashing,Hashing,Binary Search,Hashing
+zero-array-transformation-iv,2025-03-16,Dynamic Programming,Dynamic Programming,Dynamic Programming,Hashing,Hashing,Binary Search,Binary Search,Binary Search
+count-beautiful-numbers,2025-03-16,Dynamic Programming,Dynamic Programming,Hashing,Dynamic Programming,Dynamic Programming,Greedy,Greedy,Greedy
+properties-graph,2025-03-23,Graph / BFS / DFS,Graph / BFS / DFS|Hashing,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS,Graph / BFS / DFS

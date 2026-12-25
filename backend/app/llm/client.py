@@ -18,6 +18,10 @@ class LLMClient:
             Groq(api_key=settings.groq_api_key) if settings.groq_api_key else None
         )
 
+    def complete(self, prompt: str, max_tokens: int = 1200) -> str:
+        """Public completion entry point delegating to _complete."""
+        return self._complete(prompt, max_tokens=max_tokens)
+
     def _complete(self, prompt: str, max_tokens: int = 1200) -> str:
         if not self._client:
             return (

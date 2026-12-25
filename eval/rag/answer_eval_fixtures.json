@@ -1,0 +1,264 @@
+[
+  {
+    "id": "a01_grounded_single_doc",
+    "case_type": "citation_and_grounding",
+    "expect_pass": true,
+    "question": "When does sliding window fail for sum-threshold problems?",
+    "retrieved_sources": [
+      {
+        "source_id": "s1",
+        "filename": "01_sliding_window.md",
+        "file_type": "md",
+        "chunk_index": 2,
+        "score": 0.62,
+        "text": "Sliding window fails when negative numbers break monotonicity for sum-threshold problems (prefer prefix sums plus a hash map or a monotonic deque instead)."
+      }
+    ],
+    "candidate_answer": "ANSWER:\nSliding window fails when negative numbers break monotonicity for sum-threshold problems. Use prefix sums plus a hash map or a monotonic deque instead.\n\nWHY_THIS_MATCHES:\n- [01_sliding_window.md] explains why negative numbers invalidate monotonicity.\n\nNEXT_STEP:\nReview Subarray Sum Equals K.",
+    "expected_cited_docs": ["01_sliding_window.md"],
+    "expected_citations_valid": true,
+    "expected_grounded_heuristic": true,
+    "notes": "Baseline grounded answer citing only the real retrieved source."
+  },
+  {
+    "id": "a02_grounded_multi_doc",
+    "case_type": "citation_and_grounding",
+    "expect_pass": true,
+    "question": "How does Kahn's algorithm detect cycles conceptually and in Python?",
+    "retrieved_sources": [
+      {
+        "source_id": "s2",
+        "filename": "05_graph_bfs_dfs.md",
+        "file_type": "md",
+        "chunk_index": 1,
+        "score": 0.68,
+        "text": "Kahn's algorithm repeatedly pops zero-indegree nodes from a queue and decrements neighbors' indegrees. If fewer than V nodes are emitted, the graph contains a cycle."
+      },
+      {
+        "source_id": "s3",
+        "filename": "11_python_templates.py",
+        "file_type": "py",
+        "chunk_index": 0,
+        "score": 0.59,
+        "text": "def kahn_topological_sort(num_nodes, edges): return order if len(order) == num_nodes else []"
+      }
+    ],
+    "candidate_answer": "ANSWER:\nKahn's algorithm pops zero-indegree nodes from a queue; if fewer than V nodes are emitted, the graph contains a cycle. In [11_python_templates.py], kahn_topological_sort returns an empty list [] when len(order) != num_nodes.\n\nWHY_THIS_MATCHES:\n- [05_graph_bfs_dfs.md] defines the zero-indegree cycle condition.\n- [11_python_templates.py] shows the exact return value [].",
+    "expected_cited_docs": ["05_graph_bfs_dfs.md", "11_python_templates.py"],
+    "expected_citations_valid": true,
+    "expected_grounded_heuristic": true,
+    "notes": "Valid multi-doc synthesis citing both retrieved sources."
+  },
+  {
+    "id": "a03_hallucinated_citation",
+    "case_type": "citation_and_grounding",
+    "expect_pass": false,
+    "question": "What are MAX_STEPS and EXEC_TIMEOUT_SEC in VisualizeService?",
+    "retrieved_sources": [
+      {
+        "source_id": "s4",
+        "filename": "10_algolens_rag_architecture.md",
+        "file_type": "md",
+        "chunk_index": 3,
+        "score": 0.71,
+        "text": "VisualizeService traces user Python snippets using sys.settrace inside restricted SAFE_BUILTINS and enforces MAX_STEPS = 200 and EXEC_TIMEOUT_SEC = 3.0."
+      }
+    ],
+    "candidate_answer": "ANSWER:\nMAX_STEPS is 200 and EXEC_TIMEOUT_SEC is 3.0.\n\nWHY_THIS_MATCHES:\n- [99_secret_config.md] defines the tracer limits.",
+    "expected_cited_docs": [],
+    "expected_citations_valid": false,
+    "expected_grounded_heuristic": true,
+    "notes": "Negative fixture: fabricated citation 99_secret_config.md must be flagged as invalid."
+  },
+  {
+    "id": "a04_ungrounded_numbers_and_claim",
+    "case_type": "citation_and_grounding",
+    "expect_pass": false,
+    "question": "What are the chunking parameters and embedding dimension in RAGService?",
+    "retrieved_sources": [
+      {
+        "source_id": "s5",
+        "filename": "10_algolens_rag_architecture.md",
+        "file_type": "md",
+        "chunk_index": 1,
+        "score": 0.66,
+        "text": "Extracted text is normalized and split with RecursiveCharacterTextSplitter (chunk_size=900, chunk_overlap=160)."
+      }
+    ],
+    "candidate_answer": "ANSWER:\nAlgoLens uses chunk_size 4096, chunk_overlap 512, and 1536-dimensional OpenAI Ada embeddings stored in Pinecone clusters.\n\nWHY_THIS_MATCHES:\n- [10_algolens_rag_architecture.md] specifies chunking details.",
+    "expected_cited_docs": ["10_algolens_rag_architecture.md"],
+    "expected_citations_valid": true,
+    "expected_grounded_heuristic": false,
+    "notes": "Negative fixture: citation filename is real, but numbers (4096, 512, 1536) and terms (OpenAI, Pinecone) are hallucinated."
+  },
+  {
+    "id": "a05_wrong_retrieved_doc_citation",
+    "case_type": "citation_and_grounding",
+    "expect_pass": false,
+    "question": "How do you validate a BST?",
+    "retrieved_sources": [
+      {
+        "source_id": "s6",
+        "filename": "18_trees_bst_lca.md",
+        "file_type": "md",
+        "chunk_index": 1,
+        "score": 0.64,
+        "text": "Pass explicit open range bounds (lo, hi) down the recursion (or verify strictly increasing inorder values)."
+      }
+    ],
+    "candidate_answer": "ANSWER:\nPass open range bounds (lo, hi) down recursion or check strictly increasing inorder values, as documented in [05_graph_bfs_dfs.md].",
+    "expected_cited_docs": [],
+    "expected_citations_valid": false,
+    "expected_grounded_heuristic": true,
+    "notes": "Negative fixture: cites a real corpus doc (05_graph_bfs_dfs.md) that was NOT retrieved for this query."
+  },
+  {
+    "id": "f01_langgraph_low_score_skips_llm",
+    "case_type": "langgraph_routing",
+    "expect_pass": true,
+    "question": "What oven temperature bakes sourdough bread?",
+    "retrieved_sources": [
+      {
+        "source_id": "u1",
+        "filename": "01_sliding_window.md",
+        "file_type": "md",
+        "chunk_index": 0,
+        "score": 0.03,
+        "text": "The sliding window technique maintains a dynamic contiguous slice [left, right]."
+      }
+    ],
+    "mock_grader_verdict": "RELEVANT",
+    "expected_route": "fallback",
+    "expected_llm_grader_called": false,
+    "expected_generate_called": false,
+    "notes": "Even if LLM grader would wrongly say RELEVANT, max_score=0.03 < 0.05 must short-circuit to fallback."
+  },
+  {
+    "id": "f02_langgraph_irrelevant_verdict_routes_fallback",
+    "case_type": "langgraph_routing",
+    "expect_pass": true,
+    "question": "How does Raft consensus perform log compaction?",
+    "retrieved_sources": [
+      {
+        "source_id": "u2",
+        "filename": "22_distributed_caching_and_queues.pdf",
+        "file_type": "pdf",
+        "chunk_index": 1,
+        "score": 0.31,
+        "text": "Kafka topics split into append-only ordered partitions."
+      }
+    ],
+    "mock_grader_verdict": "IRRELEVANT",
+    "expected_route": "fallback",
+    "expected_llm_grader_called": true,
+    "expected_generate_called": false,
+    "notes": "In-domain near-miss exceeds 0.05, so grader runs and must route to fallback on IRRELEVANT."
+  },
+  {
+    "id": "f03_langgraph_relevant_verdict_routes_generate",
+    "case_type": "langgraph_routing",
+    "expect_pass": true,
+    "question": "What is the complexity of heapq.heapify?",
+    "retrieved_sources": [
+      {
+        "source_id": "r1",
+        "filename": "13_heaps_priority_queues.md",
+        "file_type": "md",
+        "chunk_index": 0,
+        "score": 0.58,
+        "text": "Build heap (heapq.heapify): O(n) bottom-up using sift-down."
+      }
+    ],
+    "mock_grader_verdict": "RELEVANT",
+    "expected_route": "generate",
+    "expected_llm_grader_called": true,
+    "expected_generate_called": true,
+    "notes": "Relevant source with score >= 0.05 passes grader and invokes answer_with_context."
+  },
+  {
+    "id": "f04_langgraph_llm_unavailable_not_irrelevant",
+    "case_type": "error_handling",
+    "expect_pass": true,
+    "question": "Explain binary search on the answer space.",
+    "retrieved_sources": [
+      {
+        "source_id": "r2",
+        "filename": "04_binary_search.md",
+        "file_type": "md",
+        "chunk_index": 0,
+        "score": 0.61,
+        "text": "Apply lower-bound binary search over candidate numeric answers such as minimum ship capacity."
+      }
+    ],
+    "mock_grader_verdict": "LLM unavailable: set GROQ_API_KEY in .env. Classification and other features still work.",
+    "expected_route": "llm_unavailable",
+    "expected_llm_grader_called": true,
+    "expected_generate_called": false,
+    "notes": "Regression check for graph_workflow.py fix: missing GROQ_API_KEY must surface LLM unavailable, NOT claim context is irrelevant."
+  },
+  {
+    "id": "f05_langgraph_transient_llm_error_not_irrelevant",
+    "case_type": "error_handling",
+    "expect_pass": true,
+    "question": "Explain Union-Find path compression.",
+    "retrieved_sources": [
+      {
+        "source_id": "r3",
+        "filename": "15_union_find_mst.md",
+        "file_type": "md",
+        "chunk_index": 0,
+        "score": 0.57,
+        "text": "Path compression flattens parent pointers during find."
+      }
+    ],
+    "mock_grader_verdict": "LLM unavailable: Could not generate a response. Please try again later.",
+    "expected_route": "llm_unavailable",
+    "expected_llm_grader_called": true,
+    "expected_generate_called": false,
+    "notes": "Regression check for transient Groq failure in grade_node."
+  },
+  {
+    "id": "f06_minilm_mode_blocks_off_domain_018",
+    "case_type": "langgraph_routing",
+    "expect_pass": true,
+    "question": "How do diminished seventh chords resolve?",
+    "min_score_threshold": 0.25,
+    "retrieved_sources": [
+      {
+        "source_id": "h1",
+        "filename": "01_sliding_window.md",
+        "file_type": "md",
+        "chunk_index": 0,
+        "score": 0.18,
+        "text": "The sliding window technique maintains a dynamic contiguous slice."
+      }
+    ],
+    "mock_grader_verdict": "RELEVANT",
+    "expected_route": "fallback",
+    "expected_llm_grader_called": false,
+    "expected_generate_called": false,
+    "notes": "Under MiniLM mode threshold (0.25), off-domain score 0.18 skips LLM grader and routes to fallback (previously passed 0.05)."
+  },
+  {
+    "id": "f07_lexical_mode_keeps_005_threshold",
+    "case_type": "langgraph_routing",
+    "expect_pass": true,
+    "question": "Explain monotonic stack amortized complexity.",
+    "min_score_threshold": 0.05,
+    "retrieved_sources": [
+      {
+        "source_id": "h2",
+        "filename": "06_monotonic_stack.md",
+        "file_type": "md",
+        "chunk_index": 1,
+        "score": 0.18,
+        "text": "Each index is pushed once and popped at most once for O(n) amortized time."
+      }
+    ],
+    "mock_grader_verdict": "RELEVANT",
+    "expected_route": "generate",
+    "expected_llm_grader_called": true,
+    "expected_generate_called": true,
+    "notes": "Under lexical-hash mode threshold (0.05), score 0.18 is NOT falsely short-circuited and proceeds to grader."
+  }
+]

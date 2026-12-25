@@ -36,3 +36,7 @@ npm-debug.log*
 
 # Local vector database
 backend/storage/
+
+# ML experiment raw datasets & model checkpoints (reproducible via script)
+ml_experiments/*/data/
+ml_experiments/*/artifacts/

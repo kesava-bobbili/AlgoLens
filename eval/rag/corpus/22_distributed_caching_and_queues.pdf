@@ -1,0 +1,84 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 4 0 R 6 0 R ] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 987 >>
+stream
+BT
+/F1 11 Tf
+50 750 Td
+15 TL
+(Distributed Caching, Redis, and Message Queues) Tj
+T* () Tj
+T* (Redis Data Structures and Cache Pitfalls) Tj
+T* (Redis provides O\(1\) string/hash ops, sorted sets \(skip lists\) for) Tj
+T* (leaderboards and delayed queues, and HyperLogLog for approximate) Tj
+T* (unique counts. Common production failure modes include cache) Tj
+T* (avalanche \(many keys expire simultaneously; add TTL jitter\),) Tj
+T* (cache penetration \(repeated misses for nonexistent IDs; cache) Tj
+T* (short-TTL negative sentinels or use a Bloom filter\), and hot-key) Tj
+T* (thundering herd \(mitigate via singleflight request coalescing\).) Tj
+T* () Tj
+T* (Distributed Locks and Fencing Tokens) Tj
+T* (A lock lease with TTL alone is unsafe if a GC pause stalls a) Tj
+T* (client past lease expiry while another client acquires the lock.) Tj
+T* (Pair locks with monotonically increasing fencing tokens validated) Tj
+T* (by the downstream storage service to reject stale writes.) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 999 >>
+stream
+BT
+/F1 11 Tf
+50 750 Td
+15 TL
+(Kafka Partitions, Consumer Groups, and Delivery Semantics) Tj
+T* () Tj
+T* (Ordering and Parallelism) Tj
+T* (Kafka topics split into append-only ordered partitions. Messages) Tj
+T* (with the same partition key land in the same partition, guaranteeing) Tj
+T* (per-key ordering. Within a consumer group, each partition is) Tj
+T* (assigned to at most one consumer, capping consumer parallelism at) Tj
+T* (the partition count.) Tj
+T* () Tj
+T* (Delivery Guarantees and Dead-Letter Queues) Tj
+T* (At-least-once delivery commits offsets after processing and) Tj
+T* (requires idempotent consumers to tolerate duplicate replays.) Tj
+T* (Exactly-once semantics in Kafka rely on idempotent producers plus) Tj
+T* (transactional offset-and-output commits inside Kafka itself.) Tj
+T* (Poison-pill messages that exceed max retries should route to a) Tj
+T* (dead-letter queue \(DLQ\) with alerting so healthy partitions keep) Tj
+T* (making progress without head-of-line blocking.) Tj
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000123 00000 n 
+0000000193 00000 n 
+0000000319 00000 n 
+0000001357 00000 n 
+0000001483 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+2533
+%%EOF

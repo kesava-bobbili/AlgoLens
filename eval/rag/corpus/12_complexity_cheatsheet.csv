@@ -1,0 +1,13 @@
+pattern,typical_time,typical_space,classic_example,key_data_structure
+Dynamic Programming,O(n) or O(n*W),O(n) or O(W),0/1 Knapsack and Coin Change,DP table or rolling 1D array
+Sliding Window,O(n),O(1) or O(k),Longest Substring Without Repeating Characters,Two indices and frequency map
+Two Pointers,O(n) (O(n^2) for 3Sum),O(1),Container With Most Water and Floyd Cycle Detection,Left/right or slow/fast pointers
+Binary Search,O(log n) or O(n log R),O(1),Koko Eating Bananas and Rotated Sorted Array,Monotonic predicate interval
+Graph BFS,O(V + E),O(V),Rotting Oranges and Unweighted Shortest Path,FIFO deque and visited set
+Graph DFS,O(V + E),O(V),Directed Cycle Detection (3-color) and Number of Islands,Recursion stack or explicit stack
+Topological Sort,O(V + E),O(V),Course Schedule Ordering (Kahn algorithm),Indegree array and deque
+Disjoint Set Union,O(alpha(n)) amortized,O(n),Connected Components and Kruskal MST,Parent and rank arrays
+Monotonic Stack,O(n) amortized,O(n),Largest Rectangle in Histogram and Daily Temperatures,Index stack
+Backtracking,O(n * 2^n) or O(n * n!),O(n),N-Queens and Combination Sum II,Mutable path with undo
+Greedy Intervals,O(n log n),O(n) or O(1),Activity Selection and Meeting Rooms II,Sort by end time or min-heap
+Hashing Prefix Sum,O(n),O(n),Subarray Sum Equals K and Group Anagrams,Hash map and running prefix sum

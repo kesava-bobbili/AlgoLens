@@ -30,8 +30,8 @@ async def analyze_github(
         logger.warning("GitHub analyze validation/client error: %s", exc)
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:
-        logger.exception("GitHub analyze unexpected failure")
+        logger.warning("GitHub analyze unexpected failure (%s)", type(exc).__name__)
         raise HTTPException(
             status_code=502,
-            detail=f"GitHub analysis failed: {exc}",
+            detail="GitHub analysis failed due to an unexpected upstream error.",
         ) from exc

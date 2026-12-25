@@ -30,6 +30,13 @@ TEXT_EXTENSIONS = {
     '.json', '.yaml', '.yml', '.xml',
     '.csv', '.log',
 }
+BINARY_UNSUPPORTED_EXTENSIONS = {
+    '.png', '.jpg', '.jpeg', '.gif', '.webp', '.bmp', '.ico', '.tif', '.tiff',
+    '.svgz', '.zip', '.tar', '.gz', '.7z', '.rar',
+    '.exe', '.dll', '.so', '.dylib', '.bin',
+    '.mp3', '.mp4', '.wav', '.mov', '.avi',
+    '.woff', '.woff2', '.ttf', '.otf', '.pyc',
+}
 
 HF_API_URL = (
     "https://router.huggingface.co/hf-inference/models/{model}"
@@ -37,6 +44,7 @@ HF_API_URL = (
 )
 DEFAULT_EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 EMBEDDING_DIM = 384
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # 10 MB per file guard for low-RAM hosts
 LEXICAL_MODEL_LABEL = "lexical-hash-384 (local fallback)"
 LOCAL_MINILM_LABEL = "all-MiniLM-L6-v2 (local ONNX)"
 
@@ -97,7 +105,7 @@ def _lexical_hash_embedding(text: str) -> list[float]:
 
 
 class RAGService:
-    def __init__(self) -> None:
+    def __init__(self, min_score_threshold: float | None = None) -> None:
         self._collection_name = 'algolens_knowledge'
         self._storage_path = ROOT_DIR / 'storage' / 'chroma'
         self._embedding_model_name = DEFAULT_EMBEDDING_MODEL
@@ -110,6 +118,19 @@ class RAGService:
         self._graph = None
         self._local_embedder = None
         self._embed_mode: str | None = None
+        if min_score_threshold is not None:
+            from app.services.graph_workflow import _validate_threshold
+            self._min_score_override: float | None = _validate_threshold(min_score_threshold)
+        else:
+            self._min_score_override = None
+
+    @property
+    def min_score_threshold(self) -> float:
+        """Active cosine short-circuit threshold for the current embedding backend."""
+        if self._min_score_override is not None:
+            return self._min_score_override
+        from app.services.graph_workflow import resolve_min_score_threshold
+        return resolve_min_score_threshold(self._embed_mode)
 
     @property
     def embedding_model_name(self) -> str:
@@ -210,6 +231,8 @@ class RAGService:
 
     def _embed_local(self, texts: list[str]) -> list[list[float]]:
         """Fallback to ChromaDB's built-in MiniLM-L6-v2 ONNX embedder."""
+        if not texts:
+            return []
         try:
             if self._local_embedder is None:
                 from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
@@ -231,6 +254,8 @@ class RAGService:
 
     def _embed(self, texts: list[str]) -> list[list[float]]:
         """Generate embeddings via HuggingFace Router, falling back to local MiniLM then lexical-hash."""
+        if not texts:
+            return []
         if self._embed_mode == "lexical-hash":
             return self._embed_lexical(texts)
         if not self._hf_token:
@@ -276,8 +301,16 @@ class RAGService:
                 if isinstance(vector, list) and vector and isinstance(vector[0], list):
                     # Some inference providers return token-level vectors.
                     vector = [sum(col) / len(vector) for col in zip(*vector)]
-                if (not isinstance(vector, list) or len(vector) != EMBEDDING_DIM
-                        or not all(isinstance(v, (int, float)) for v in vector)):
+                if (
+                    not isinstance(vector, list)
+                    or len(vector) != EMBEDDING_DIM
+                    or not all(
+                        isinstance(v, (int, float))
+                        and not isinstance(v, bool)
+                        and math.isfinite(v)
+                        for v in vector
+                    )
+                ):
                     raise RuntimeError("Unexpected MiniLM embedding shape.")
                 all_embeddings.append(vector)
         self._ensure_embed_mode("hf-minilm")
@@ -293,6 +326,11 @@ class RAGService:
         for file in files:
             filename = Path(file.filename or 'uploaded-file').name
             payload = await file.read()
+            if len(payload) > MAX_UPLOAD_BYTES:
+                skipped.append(
+                    f'{filename}: exceeds {MAX_UPLOAD_BYTES // (1024 * 1024)} MB upload limit'
+                )
+                continue
             try:
                 text = self._extract_text(filename, payload)
             except Exception as exc:
@@ -346,6 +384,7 @@ class RAGService:
                 retrieve_fn=self.retrieve,
                 llm=self._llm,
                 top_k=6,
+                min_score_threshold=lambda: self.min_score_threshold,
             )
             logger.info('LangGraph RAG workflow initialized.')
         except ImportError:
@@ -417,12 +456,15 @@ class RAGService:
         }
 
     def retrieve(self, query: str, top_k: int = 5) -> list[dict[str, Any]]:
+        if not isinstance(query, str) or not query.strip():
+            return []
         collection = self._get_collection()
-        if collection.count() == 0:
+        count = collection.count()
+        if count == 0:
             return []
         result = collection.query(
             query_embeddings=self._embed([query]),
-            n_results=top_k,
+            n_results=min(max(1, top_k), count),
             include=['documents', 'metadatas', 'distances'],
         )
         docs = result.get('documents', [[]])[0]
@@ -430,7 +472,15 @@ class RAGService:
         distances = result.get('distances', [[]])[0]
         chunks: list[dict[str, Any]] = []
         for doc, metadata, distance in zip(docs, metadatas, distances):
-            score = max(0.0, min(1.0, 1.0 - float(distance)))
+            try:
+                dist_val = float(distance)
+            except (TypeError, ValueError):
+                logger.warning('Skipping chunk with non-numeric distance: %r', distance)
+                continue
+            if not math.isfinite(dist_val):
+                logger.warning('Skipping chunk with non-finite distance: %r', distance)
+                continue
+            score = max(0.0, min(1.0, 1.0 - dist_val))
             chunks.append(
                 {
                     'source_id': str(metadata.get('source_id', 'unknown')),
@@ -457,6 +507,16 @@ class RAGService:
             return self._extract_csv(payload)
         if extension == '.json':
             return self._extract_json(payload)
+        if extension in BINARY_UNSUPPORTED_EXTENSIONS:
+            raise ValueError(
+                f'unsupported binary file type {extension} '
+                '(image files and scanned PDFs need OCR, which is not enabled)'
+            )
+        if b'\x00' in payload[:4096]:
+            raise ValueError(
+                f'unsupported binary file type {extension or "without extension"} '
+                '(image files and scanned PDFs need OCR, which is not enabled)'
+            )
         if extension in TEXT_EXTENSIONS or not extension:
             return self._decode_text(payload)
         try:
@@ -504,12 +564,15 @@ class RAGService:
             raise RuntimeError('XLSX support requires openpyxl.') from exc
         workbook = load_workbook(io.BytesIO(payload), read_only=True, data_only=True)
         rows: list[str] = []
-        for sheet in workbook.worksheets:
-            rows.append(f'Sheet: {sheet.title}')
-            for row in sheet.iter_rows(values_only=True):
-                values = [str(cell) for cell in row if cell is not None]
-                if values:
-                    rows.append(' | '.join(values))
+        try:
+            for sheet in workbook.worksheets:
+                rows.append(f'Sheet: {sheet.title}')
+                for row in sheet.iter_rows(values_only=True):
+                    values = [str(cell) for cell in row if cell is not None]
+                    if values:
+                        rows.append(' | '.join(values))
+        finally:
+            workbook.close()
         return '\n'.join(rows)
 
     def _extract_csv(self, payload: bytes) -> str:

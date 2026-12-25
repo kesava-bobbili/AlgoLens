@@ -1,0 +1,19 @@
+Relational Databases, Storage Engines, and SQL Indexing Notes
+
+B-Tree vs LSM-Tree Storage Engines
+- B-Tree engines (used by PostgreSQL InnoDB-style OLTP indexes) update fixed-size pages (typically 8 KB or 16 KB) in place, giving predictable point-read latency and strong range-scan speed, at the cost of write amplification and random disk I/O under heavy inserts.
+- LSM-Tree (Log-Structured Merge-Tree) engines buffer writes in memory (MemTable) plus a write-ahead log (WAL), flush sorted SSTables sequentially, and merge them via background compaction. They excel at write-heavy workloads but can suffer tail-latency spikes during compaction and higher read amplification (mitigated with Bloom filters).
+
+Composite Index Design and Leftmost Prefix Rule
+- An index on (tenant_id, created_at, status) accelerates predicates on (tenant_id), (tenant_id, created_at), and all three columns, but usually cannot satisfy lookups filtering solely on created_at or status.
+- A covering index includes all columns referenced by SELECT, WHERE, and ORDER BY so the database executes an Index-Only Scan without fetching heap/table pages.
+- Over-indexing slows INSERT/UPDATE/DELETE statements and increases WAL/buffer-pool pressure.
+
+Transactions and MVCC Isolation Levels
+- Read Committed prevents dirty reads but allows non-repeatable reads and phantom reads across statements in one transaction.
+- Repeatable Read (PostgreSQL snapshot isolation) gives each transaction a consistent snapshot; concurrent updates to the same row raise serialization conflicts rather than silently losing updates.
+- Serializable (SSI in PostgreSQL) detects dangerous read/write dependency cycles (write skew anomalies) at the cost of occasional transaction retries.
+
+Query Tuning Pitfalls
+- The N+1 query problem occurs when an ORM executes one query for parent rows and N follow-up queries for children; fix via JOINs or batched IN/eager loading.
+- Inspect EXPLAIN ANALYZE output to spot unexpected Sequential Scans, inaccurate row-count estimates causing nested-loop blowups, and disk spills from insufficient work_mem.
